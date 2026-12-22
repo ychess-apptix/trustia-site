@@ -1060,6 +1060,10 @@ def top_page() -> None:
         ('<a class="btn btn-line" href="#" data-en="Top message">', '<a class="btn btn-line" href="company/message/" data-en="Top message">'),
         ('<a class="btn btn-line" href="#" data-en="Company overview">', '<a class="btn btn-line" href="company/overview/" data-en="Company overview">'),
         ('<div class="contact-box rv" style="--d:1">\n      <a class="btn btn-shu" href="#">', '<div class="contact-box rv" style="--d:1">\n      <a class="btn btn-shu" href="contact/">'),
+        # stand-in photos (content/images.md): service strip and an office photo for Who we are
+        ('    <div class="svc">', '    ' + photo_strip("") + '\n    <div class="svc">'),
+        ('  <div class="who">', '  <figure class="who-photo rv">' + img("", "p-office", PHOTO_ALT["office"], "(max-width: 75rem) 100vw, 1200px")
+         + '<figcaption>写真はイメージ</figcaption></figure>\n  <div class="who">'),
         ('<a class="btn btn-shu" href="#contact" data-en="Book a free consultation">無料相談のご予約</a>\n  <a class="btn btn-line" href="tel:',
          '<a class="btn btn-shu" href="contact/" data-en="Book a free consultation">無料相談のご予約</a>\n  <a class="btn btn-line" href="tel:'),
         ('<a href="#" data-en="Business divisions">', '<a href="company/" data-en="Business divisions">'),

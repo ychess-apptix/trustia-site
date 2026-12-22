@@ -314,7 +314,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .strip { margin: 8px 0 clamp(32px, 4vw, 48px); }
 .strip ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 .strip a { display: block; position: relative; overflow: hidden; }
-.strip img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .6s var(--ease); }
+.strip img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .6s var(--ease); }
 .strip a:hover img { transform: scale(1.04); }
 .strip span { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 12px 12px; font-size: 14px; font-weight: 700; color: #fff; background: linear-gradient(transparent, rgb(20 38 75 / .85)); }
 .imgnote { font-size: 12px; margin-top: 8px; opacity: .8; }
@@ -324,6 +324,12 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
   .phero-photo::after { background: linear-gradient(to bottom, var(--navy-deep) 0%, transparent 30%); }
   .phero.has-photo .in { padding-bottom: 28px; }
   .strip ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip img { aspect-ratio: 4 / 3; }
+  .strip span { padding: 20px 10px 8px; font-size: 13px; }
   .strip li:last-child { grid-column: 1 / -1; }
   .strip li:last-child img { aspect-ratio: 16 / 9; }
 }
+.who-photo { position: relative; margin: 0 0 clamp(40px, 5vw, 64px); border-radius: 16px; overflow: hidden; }
+.who-photo img { display: block; width: 100%; height: auto; aspect-ratio: 21 / 8; object-fit: cover; object-position: 50% 60%; }
+.who-photo figcaption { position: absolute; right: 12px; bottom: 10px; font-size: 12px; color: #fff; background: rgb(20 38 75 / .7); padding: 3px 8px; }
+@media (max-width: 48rem) { .who-photo img { aspect-ratio: 16 / 9; } }
