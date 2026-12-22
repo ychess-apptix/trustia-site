@@ -8,7 +8,7 @@ Preview: https://ychess-apptix.github.io/trustia-site/
 
 | Path | Page |
 | --- | --- |
-| `/` | Top page (v3 design, JP/EN toggle, opening animation) |
+| `/` | Top page (v3 design, opening animation) |
 | `/services/` | Service index and find-by-problem |
 | `/services/accounting/` `startup/` `advisory/` `online/` `permits/` | Five service pages on one template |
 | `/company/` `company/message/` `company/overview/` | Divisions, top message, company overview |
@@ -29,7 +29,10 @@ python tools/build.py
 - `content/source.txt`: text of the client's content draft (ホームページコンテンツ, 2026-12-14). Edit copy here.
 - `content/top.html`: the approved v3 top page. The build points its links at the real pages and adds the mobile menu.
 - `content/pages.css`: styles for the subpages; `assets/site.css` is generated from the top page's styles plus this file.
-- `assets/site.js`: header, mobile menu, reveals, in-page navigation and form handling.
+- `content/en.json`: English for every Japanese string on the site (Japanese → English). The build adds it to each element as `data-en`, and the JP/EN switch in the header swaps the text; the choice carries across pages.
+- `assets/site.js`: language switch, header, mobile menu, reveals, in-page navigation and form handling.
+
+When you change Japanese copy, the build lists any string that has no English yet in `content/en-missing.json`. Add those to `content/en.json` and build again.
 
 Commit the generated files too: GitHub Pages serves the repository root as is.
 
@@ -39,4 +42,4 @@ Commit the generated files too: GitHub Pages serves the repository root as is.
 - Set `FORM_ENDPOINT` in `tools/build.py` (for example a Formspree URL). Until then the form validates and shows the thank-you page in preview mode without sending anything.
 - Set `NOINDEX = False` and `BASE_URL` to the real domain, then rebuild. Until then every page carries `noindex` and `robots.txt` blocks crawlers.
 - Photos marked 【写真・イメージ画像挿入】 in the draft are not placed yet.
-- Subpages are Japanese only; the English toggle exists on the top page.
+- English pages share the Japanese URLs (switch in the header), so search engines index the Japanese only. Separate `/en/` URLs would be needed for English search results.

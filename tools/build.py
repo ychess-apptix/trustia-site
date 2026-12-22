@@ -197,6 +197,10 @@ def header(rel: str, current: str = "") -> str:
     <nav aria-label="メイン">
       {''.join(links)}
     </nav>
+    <div class="lang" role="group" aria-label="言語">
+      <button type="button" data-lang="ja" aria-pressed="true" lang="ja">JP</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
     <a class="btn btn-shu" href="{rel}contact/">無料相談</a>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="メニューを開く">{MENU_ICON}</button>
   </div>
@@ -308,11 +312,127 @@ def page(path: str, title: str, desc: str, body: str, crumbs, current: str = "",
     out = head(title, desc, path, rel, breadcrumb_ld(crumbs) + extra_ld) + header(rel, current) + body + footer(rel)
     dest = ROOT / path / "index.html" if path else ROOT / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(out.replace("{rel}", rel), "utf-8")
+    dest.write_text(i18n(out.replace("{rel}", rel)), "utf-8")
     PAGES.append(path)
 
 
 PAGES: list[str] = []
+
+
+# ---------------------------------------------------------------- English (i18n)
+# Pages are written in Japanese. This pass finds every element whose own text
+# is Japanese and adds data-en="…" from content/en.json, the same mechanism the
+# top page uses; assets/site.js swaps the text when EN is chosen.
+from html.parser import HTMLParser
+
+EN_FILE = CONTENT / "en.json"
+EN: dict[str, str] = json.loads(EN_FILE.read_text("utf-8")) if EN_FILE.exists() else {}
+MISSING: dict[str, None] = {}
+JA = re.compile(r"[\u3040-\u30ff\u3400-\u9fff\uff01-\uff60●〒「」、。]")
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+I18N_ATTRS = ("aria-label", "alt", "content", "title", "placeholder")
+REL = re.compile(r'(href|src)="(?:\.\./)*(?=[a-z#?]|")')
+
+
+class _Node:
+    __slots__ = ("tag", "attrs", "s", "se", "e", "kids", "ja")
+
+    def __init__(self, tag, attrs, s, se):
+        self.tag, self.attrs, self.s, self.se, self.e, self.kids, self.ja = tag, attrs, s, se, None, [], False
+
+
+class _Tree(HTMLParser):
+    def __init__(self, src):
+        super().__init__(convert_charrefs=False)
+        self.src = src
+        self.lines = [0]
+        for line in src.splitlines(keepends=True):
+            self.lines.append(self.lines[-1] + len(line))
+        self.root = _Node("#root", {}, 0, 0)
+        self.stack = [self.root]
+        self.feed(src)
+        self.close()
+
+    def off(self):
+        ln, col = self.getpos()
+        return self.lines[ln - 1] + col
+
+    def handle_starttag(self, tag, attrs):
+        s = self.off()
+        n = _Node(tag, dict(attrs), s, s + len(self.get_starttag_text()))
+        self.stack[-1].kids.append(n)
+        if tag not in VOID:
+            self.stack.append(n)
+
+    def handle_startendtag(self, tag, attrs):
+        s = self.off()
+        self.stack[-1].kids.append(_Node(tag, dict(attrs), s, s + len(self.get_starttag_text())))
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, 0, -1):
+            if self.stack[i].tag == tag:
+                for n in self.stack[i:]:
+                    n.e = self.off()
+                del self.stack[i:]
+                return
+
+    def handle_data(self, data):
+        cur = self.stack[-1]
+        if cur.tag not in ("script", "style") and JA.search(data):
+            cur.ja = True
+
+    handle_entityref = handle_charref = lambda self, name: None
+
+
+def _has_en(n) -> bool:
+    return "data-en" in n.attrs or any(_has_en(k) for k in n.kids)
+
+
+def _key(text: str) -> str:
+    return REL.sub(r'\1="{rel}', text.strip())
+
+
+def _lookup(key: str, rel: str) -> str | None:
+    if key in EN and EN[key]:
+        return EN[key].replace("{rel}", rel)
+    MISSING[key] = None
+    return None
+
+
+def i18n(src: str) -> str:
+    tree = _Tree(src)
+    m = re.search(r'href="((?:\.\./)*)assets/site\.css"', src)
+    rel = m.group(1) if m else ""
+    inserts = []
+
+    def attr(n, name, value):
+        # insert before the end of the start tag ("/>" or ">")
+        end = n.se - 2 if src[n.se - 2] == "/" else n.se - 1
+        inserts.append((end, f' {name}="{html.escape(value, quote=True)}"'))
+
+    def visit(n):
+        if n.tag in ("script", "style"):
+            return
+        for a in I18N_ATTRS:
+            v = n.attrs.get(a)
+            if v and JA.search(v) and f"data-en-{a}" not in n.attrs:
+                en = _lookup(html.unescape(v), rel)
+                if en:
+                    attr(n, f"data-en-{a}", en)
+        if "data-en" in n.attrs:
+            return
+        if n.ja and n.e is not None and not any(_has_en(k) for k in n.kids):
+            en = _lookup(_key(src[n.se:n.e]), rel)
+            if en:
+                attr(n, "data-en", en)
+            return
+        for k in n.kids:
+            visit(k)
+
+    visit(tree.root)
+    for pos, text in sorted(inserts, reverse=True):
+        src = src[:pos] + text + src[pos:]
+    return src
 
 # ---------------------------------------------------------------- shared blocks
 
@@ -723,9 +843,9 @@ def contact() -> None:
     priv = policy_sections([x for x in items if not (x[0] == "li")])
 
     def radio(name, opts):
-        return "".join(f'<label><input type="radio" name="{name}" value="{html.escape(o)}" required{" checked" if i == 0 else ""}>{html.escape(o)}</label>' for i, o in enumerate(opts))
+        return "".join(f'<label><input type="radio" name="{name}" value="{html.escape(o)}" required{" checked" if i == 0 else ""}><span>{html.escape(o)}</span></label>' for i, o in enumerate(opts))
 
-    topic_html = "".join(f'<label><input type="checkbox" name="topic" value="{html.escape(o)}">{html.escape(o)}</label>' for o in topics)
+    topic_html = "".join(f'<label><input type="checkbox" name="topic" value="{html.escape(o)}"><span>{html.escape(o)}</span></label>' for o in topics)
     body = f"""<main id="main">
 {phero("{rel}", [("お問い合わせ", "contact/")], "Contact", "お問い合わせ・無料相談", fmt(intro))}
 <section class="in pad" aria-label="お問い合わせフォーム">
@@ -751,7 +871,7 @@ def contact() -> None:
       <fieldset class="field"><legend>ご相談のサービス <span class="opt">複数選択可</span></legend><div class="choices">{topic_html}</div></fieldset>
       <div class="field"><label for="f-body">お問い合わせ内容 <span class="opt">任意</span></label><textarea id="f-body" name="message" placeholder="現在の状況やご希望を、わかる範囲でご記入ください。"></textarea></div>
       <div class="field"><span style="font-weight:700;font-size:15px">個人情報の取り扱いについて</span><div class="policy-box" tabindex="0" aria-label="個人情報の取り扱い">{priv}</div></div>
-      <div class="agree-wrap"><label class="agree"><input type="checkbox" name="agree" required>個人情報の取り扱いに同意する</label><p class="err" aria-live="polite"></p></div>
+      <div class="agree-wrap"><label class="agree"><input type="checkbox" name="agree" required><span>個人情報の取り扱いに同意する</span></label><p class="err" aria-live="polite"></p></div>
       <p class="notice send-err" hidden>送信できませんでした。時間をおいて再度お試しいただくか、お電話でお問い合わせください。</p>
       <button type="submit" class="btn btn-shu">送信する</button>
       <p class="form-note">詳しくは<a href="{{rel}}privacy/" style="text-decoration:underline">プライバシーポリシー</a>をご覧ください。</p>
@@ -863,7 +983,7 @@ def not_found() -> None:
 </div></section>
 </main>
 """ + footer(rel, sticky=False)
-    (ROOT / "404.html").write_text(out.replace('<meta name="robots" content="noindex">\n', "") .replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1), "utf-8")
+    (ROOT / "404.html").write_text(i18n(out).replace('<meta name="robots" content="noindex">\n', "") .replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1), "utf-8")
 
 
 # ---------------------------------------------------------------- top page
@@ -956,7 +1076,7 @@ def top_page() -> None:
                   f'<meta property="og:title" content="{COMPANY}｜信頼を、経営の力に。">\n<meta property="og:url" content="{BASE_URL}">\n'
                   f'<meta name="theme-color" content="#213B70">\n{org}', 1)
     t = re.sub(r'<meta name="claude:search"[^>]*>\n', "", t)
-    (ROOT / "index.html").write_text(t, "utf-8")
+    (ROOT / "index.html").write_text(i18n(t), "utf-8")
     PAGES.insert(0, "")
 
 
@@ -996,6 +1116,12 @@ def main() -> None:
     privacy()
     not_found()
     seo_files()
+    todo = CONTENT / "en-missing.json"
+    if MISSING:
+        todo.write_text(json.dumps({k: "" for k in MISSING}, ensure_ascii=False, indent=1), "utf-8")
+        print(f"{len(MISSING)} strings have no English yet: see {todo.relative_to(ROOT)}")
+    elif todo.exists():
+        todo.unlink()
     print(f"Built {len(PAGES)} pages + 404")
 
 

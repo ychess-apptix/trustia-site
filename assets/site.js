@@ -1,5 +1,31 @@
 /* Trustia Partners: shared behaviour for subpages.
    Header state, mobile menu, sticky CTA, reveals, in-page nav, contact form. */
+/* Language: Japanese in markup, English in [data-en]; attributes via data-en-<attr>.
+   Shares the choice with the top page through localStorage. */
+const EN = () => document.documentElement.lang === 'en';
+(function () {
+  const KEY = 'trustia-lang', ATTRS = ['aria-label', 'alt', 'content', 'title', 'placeholder'];
+  const ja = new WeakMap(), jaAttr = new WeakMap();
+  const textNodes = [...document.querySelectorAll('[data-en]')];
+  textNodes.forEach((n) => ja.set(n, n.innerHTML));
+  const attrNodes = [...document.querySelectorAll(ATTRS.map((a) => `[data-en-${a}]`).join(','))];
+  attrNodes.forEach((n) => { const s = {}; ATTRS.forEach((a) => { if (n.hasAttribute(`data-en-${a}`)) s[a] = n.getAttribute(a) || ''; }); jaAttr.set(n, s); });
+  function apply(lang) {
+    const en = lang === 'en';
+    document.documentElement.lang = en ? 'en' : 'ja';
+    textNodes.forEach((n) => { n.innerHTML = en ? n.dataset.en : ja.get(n); });
+    attrNodes.forEach((n) => { const s = jaAttr.get(n); Object.keys(s).forEach((a) => n.setAttribute(a, en ? n.getAttribute(`data-en-${a}`) : s[a])); });
+    document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+  let start = 'ja';
+  try { start = localStorage.getItem(KEY) || 'ja'; } catch (e) {}
+  const asked = new URLSearchParams(location.search).get('lang');
+  if (asked === 'en' || asked === 'ja') start = asked;
+  document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => apply(b.dataset.lang)));
+  apply(start);
+})();
+
 (function () {
   const header = document.querySelector('.site');
   const band = document.querySelector('.phero');
@@ -17,7 +43,7 @@
   if (btn && drawer) {
     const set = (open) => {
       btn.setAttribute('aria-expanded', String(open));
-      btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+      btn.setAttribute('aria-label', EN() ? (open ? 'Close menu' : 'Open menu') : (open ? 'メニューを閉じる' : 'メニューを開く'));
       drawer.classList.toggle('on', open);
       header.classList.toggle('open', open);
       document.documentElement.style.overflow = open ? 'hidden' : '';
@@ -69,12 +95,12 @@
       form.querySelectorAll('[required]').forEach((el) => {
         let bad = '';
         if (el.type === 'radio') {
-          if (!form.querySelector(`[name="${el.name}"]:checked`)) bad = '選択してください。';
+          if (!form.querySelector(`[name="${el.name}"]:checked`)) bad = EN() ? 'Please choose one.' : '選択してください。';
         } else if (el.type === 'checkbox') {
-          if (!el.checked) bad = '個人情報の取り扱いへの同意が必要です。';
-        } else if (!el.value.trim()) bad = '入力してください。';
-        else if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value)) bad = 'メールアドレスの形式をご確認ください。';
-        else if (el.type === 'tel' && !/^[0-9+\-() ]{9,}$/.test(el.value)) bad = '電話番号の形式をご確認ください。';
+          if (!el.checked) bad = EN() ? 'Please agree to how we handle personal information.' : '個人情報の取り扱いへの同意が必要です。';
+        } else if (!el.value.trim()) bad = EN() ? 'Please fill this in.' : '入力してください。';
+        else if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value)) bad = EN() ? 'Please check the email address.' : 'メールアドレスの形式をご確認ください。';
+        else if (el.type === 'tel' && !/^[0-9+\-() ]{9,}$/.test(el.value)) bad = EN() ? 'Please check the phone number.' : '電話番号の形式をご確認ください。';
         msg(el, bad);
         if (bad && !first) first = el;
       });
@@ -88,13 +114,13 @@
       const endpoint = form.dataset.endpoint, next = form.dataset.next;
       const submit = form.querySelector('[type=submit]');
       if (!endpoint) { location.href = next + '?demo=1'; return; }
-      submit.disabled = true; submit.textContent = '送信中…';
+      submit.disabled = true; const label = submit.innerHTML; submit.textContent = EN() ? 'Sending…' : '送信中…';
       try {
         const r = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         if (!r.ok) throw new Error(r.status);
         location.href = next;
       } catch (err) {
-        submit.disabled = false; submit.textContent = '送信する';
+        submit.disabled = false; submit.innerHTML = label;
         form.querySelector('.send-err').hidden = false;
       }
     });
