@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Trustia Partners | Trust, turned into management strength.">トラスティアパートナーズ株式会社｜信頼を、経営の力に。</title>
+<meta name="description" content="経理・創業・財務・許認可まで、ひとつの窓口で。個人事業主・中小企業の「社外の経理部」、トラスティアパートナーズ株式会社。" data-en-content="Bookkeeping, startup, finance and permits through one window. The outsourced accounting department for sole proprietors and small businesses.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://ychess-apptix.github.io/trustia-site/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="トラスティアパートナーズ株式会社｜信頼を、経営の力に。">
+<meta property="og:url" content="https://ychess-apptix.github.io/trustia-site/">
+<meta name="theme-color" content="#213B70">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "トラスティアパートナーズ株式会社", "alternateName": "Trustia Partners Co., Ltd.", "url": "https://ychess-apptix.github.io/trustia-site/", "logo": "https://ychess-apptix.github.io/trustia-site/logo/trustia.svg", "slogan": "信頼を、経営の力に。"}</script>
+
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Trustia Partners top page, built from wireframe B and CI guide v1.0.
+   Navy leads, vermilion is the single spark (logo dot, main action). */
+:root {
+  --navy: #213B70; --navy-deep: #14264B; --navy2: #2A4680; --line-d: #3F5688;
+  --shu: #EA6100; --shu-d: #B84A00; --ai: #165E83; --ai-l: #8CC4E6; --yama: #F8B500;
+  --sumi: #1B2430; --mute: #5A6470; --rule: #E2E0D6; --paper: #FBFAF5; --paper2: #F3F1E8;
+  --sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --serif: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  --latin: Outfit, "Noto Sans JP", sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: #fff; color: var(--sumi); font: 16px/1.8 var(--sans); -webkit-font-smoothing: antialiased; }
+:lang(ja) :is(h1, h2, h3, p, b) { word-break: auto-phrase; }
+a { color: inherit; text-decoration: none; }
+img, svg { max-width: 100%; display: block; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; }
+h2 { font: 700 clamp(28px, 3.4vw, 38px)/1.25 var(--serif); color: var(--navy); }
+:focus-visible { outline: 2px solid var(--shu); outline-offset: 3px; border-radius: 4px; }
+.in { max-width: 1200px; margin: 0 auto; padding-inline: clamp(20px, 4vw, 40px); }
+.pad { padding-block: clamp(72px, 10vw, 128px); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 600 13px/1 var(--latin); letter-spacing: .18em; text-transform: uppercase; color: var(--ai); }
+.eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--shu); }
+.dark .eyebrow { color: var(--ai-l); }
+.pair { font: 600 clamp(22px, 2.6vw, 30px)/1.15 var(--latin); color: var(--navy); letter-spacing: -.01em; }
+.pair i { font-style: normal; color: var(--shu); padding-inline: .12em; }
+.head { display: flex; flex-direction: column; gap: 14px; margin-bottom: clamp(32px, 4vw, 48px); max-width: 720px; }
+.lead { color: var(--mute); font-size: 17px; }
+.dark { background: var(--navy); color: #fff; }
+.dark h2 { color: #fff; }
+.dark .lead { color: #C9D5E8; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 8px; font: 700 18px/1 var(--sans); transition: background .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease), color .25s; white-space: nowrap; }
+.btn .ar { transition: transform .25s var(--ease); }
+.btn:hover .ar { transform: translateX(4px); }
+.btn-shu { background: var(--shu); color: #fff; box-shadow: 0 8px 24px -10px rgb(234 97 0 / .7); }
+.btn-shu:hover { background: #D85900; transform: translateY(-1px); }
+.btn-line { color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--rule); font-size: 16px; background: #fff; }
+.btn-line:hover { box-shadow: inset 0 0 0 1.5px var(--navy); }
+.btn-ghost { color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .38); font-size: 16px; }
+.btn-ghost:hover { background: rgb(255 255 255 / .08); box-shadow: inset 0 0 0 1.5px #fff; }
+
+/* header */
+.site { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .35s var(--ease), box-shadow .35s; }
+.site .in { display: flex; align-items: center; gap: 24px; height: 76px; }
+.site .logo { width: 132px; height: auto; flex: none; }
+.site .logo img { width: 100%; height: auto; }
+.site .logo .dk { display: none; }
+.site nav { display: flex; gap: 4px; margin-left: auto; }
+.site nav a { font-size: 14px; font-weight: 500; color: #fff; padding: 8px 12px; border-radius: 6px; transition: background .2s, color .2s; }
+.site nav a:hover { background: rgb(255 255 255 / .1); }
+.site .btn { min-height: 44px; font-size: 16px; padding: 0 18px; }
+.lang { display: flex; border: 1px solid rgb(255 255 255 / .35); border-radius: 8px; overflow: hidden; flex: none; }
+.lang button { all: unset; cursor: pointer; min-height: 40px; min-width: 46px; text-align: center; font: 600 13px/40px var(--latin); color: #fff; }
+.lang button[aria-pressed=true] { background: #fff; color: var(--navy); }
+.lang button:focus-visible { outline: 2px solid var(--shu); outline-offset: -3px; }
+.site.solid { background: rgb(255 255 255 / .94); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--rule); }
+.site.solid .logo .lt { display: none; }
+.site.solid .logo .dk { display: block; }
+.site.solid nav a { color: var(--sumi); }
+.site.solid nav a:hover { background: var(--paper2); }
+.site.solid .lang { border-color: var(--rule); }
+.site.solid .lang button { color: var(--sumi); }
+.site.solid .lang button[aria-pressed=true] { background: var(--navy); color: #fff; }
+
+/* hero */
+.hero { position: relative; min-height: max(680px, 100svh); background: radial-gradient(120% 90% at 75% 40%, #2A4A8A 0%, var(--navy) 45%, var(--navy-deep) 100%); color: #fff; overflow: hidden; isolation: isolate; }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(20 38 75 / .78) 0%, rgb(20 38 75 / .35) 42%, transparent 65%), linear-gradient(0deg, rgb(20 38 75 / .6), transparent 30%); pointer-events: none; }
+.hero .in { min-height: inherit; display: flex; flex-direction: column; justify-content: center; padding-top: 120px; padding-bottom: 180px; }
+.hero-copy { max-width: 640px; display: flex; flex-direction: column; gap: 24px; }
+.hero h1 { font: 700 clamp(40px, 6.2vw, 76px)/1.15 var(--serif); letter-spacing: .02em; }
+.hero h1 .sq, .corner-copy h2 .sq { display: inline-block; width: .19em; height: .19em; background: var(--shu); margin-left: .1em; vertical-align: baseline; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.fly { position: fixed; left: 0; top: 0; width: 1px; height: 1px; background: var(--shu); transform-origin: 0 0; z-index: 60; pointer-events: none; will-change: transform; }
+.hero .sub { font-size: clamp(16px, 1.5vw, 18px); color: #D6E0EF; max-width: 34em; }
+.hero .pair { color: #fff; font-size: clamp(18px, 1.8vw, 22px); font-weight: 400; opacity: .9; }
+.hero .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.scrollcue { position: absolute; left: 50%; bottom: 120px; translate: -50% 0; font: 600 11px/1 var(--latin); letter-spacing: .3em; color: rgb(255 255 255 / .6); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.scrollcue::after { content: ""; width: 1px; height: 40px; background: linear-gradient(#fff, transparent); animation: cue 2.4s var(--ease) infinite; transform-origin: top; }
+@keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* needs (find by problem) */
+.needs-wrap { background: var(--paper); position: relative; }
+.needs-wrap .in { position: relative; top: -96px; margin-bottom: -96px; }
+.needs-card { background: #fff; border-radius: 16px; padding: clamp(24px, 4vw, 48px); box-shadow: 0 30px 60px -30px rgb(20 38 75 / .35), 0 1px 2px rgb(20 38 75 / .06); }
+.needs-card .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 32px; margin-bottom: 28px; }
+.needs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.need { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 22px 22px 20px; border: 1px solid var(--rule); border-radius: 12px; background: #fff; transition: border-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease); overflow: hidden; }
+.need::before { content: ""; position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: var(--navy); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.need:hover { border-color: #C8CEDB; transform: translateY(-3px); box-shadow: 0 18px 36px -22px rgb(20 38 75 / .45); }
+.need:hover::before { transform: scaleX(1); }
+.need .no { font: 600 13px/1 var(--latin); color: var(--mute); letter-spacing: .1em; }
+.need b { font-size: 17px; line-height: 1.6; color: var(--sumi); flex: 1; }
+.need small { font-size: 13px; color: var(--mute); line-height: 1.5; }
+.need .go { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 14px; border-top: 1px dashed var(--rule); font-size: 14px; font-weight: 700; color: var(--ai); }
+.need .go svg { width: 28px; height: 28px; flex: none; padding: 7px; border-radius: 50%; background: var(--paper2); transition: background .3s, transform .3s var(--ease); }
+.need:hover .go svg { background: var(--navy); color: #fff; transform: translateX(3px); }
+.need.alt { background: var(--navy); border-color: var(--navy); color: #fff; }
+.need.alt b { color: #fff; font: 700 21px/1.45 var(--serif); }
+.need.alt .no { color: var(--ai-l); }
+.need.alt ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.need.alt li { font-size: 13px; padding: 3px 11px; border: 1px solid rgb(255 255 255 / .3); border-radius: 999px; }
+.need.alt .go { color: var(--yama); border-top-color: rgb(255 255 255 / .2); }
+.need.alt .go svg { background: var(--shu); color: #fff; border-radius: 0; }
+.need.alt::before { background: var(--shu); }
+
+/* proof */
+.proof-sec { background: var(--paper); }
+.proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding-block: clamp(64px, 8vw, 96px); }
+.proof div { border-top: 3px solid var(--navy); padding-top: 18px; }
+.num { font: 600 clamp(40px, 4.6vw, 56px)/1 var(--latin); color: var(--navy); margin-bottom: 12px; letter-spacing: -.02em; display: flex; align-items: baseline; gap: 4px; }
+.num small { font: 700 17px var(--sans); letter-spacing: 0; }
+.proof p:last-child { font-size: 15px; line-height: 1.65; color: var(--mute); }
+
+/* cornerstone */
+.corner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.blocks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(6px, 1vw, 10px); max-width: 480px; }
+.blocks i { aspect-ratio: 1; border: 1.5px solid #C9D0DD; background: #fff; transition: background .6s var(--ease), border-color .6s var(--ease); transition-delay: calc(var(--k) * 90ms + 300ms); }
+.blocks.on i { background: var(--navy); border-color: var(--navy); }
+.blocks.on i:nth-child(odd) { background: var(--navy2); border-color: var(--navy2); }
+.blocks i.cs, .blocks.on i.cs { background: var(--shu); border-color: var(--shu); transition: none; }
+.blocks figcaption { grid-column: 1 / -1; font-size: 13px; color: var(--mute); margin-top: 10px; display: flex; gap: 8px; align-items: center; }
+.blocks figcaption::before { content: ""; width: 10px; height: 10px; background: var(--shu); flex: none; }
+.corner-copy { display: flex; flex-direction: column; gap: 20px; }
+.corner-copy .body { color: #3B4552; }
+.meaning { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--navy); }
+.meaning div { padding: 16px 16px 4px 0; }
+.meaning b { display: block; font: 700 20px/1.4 var(--serif); color: var(--navy); }
+.meaning span { font-size: 14px; line-height: 1.65; color: var(--mute); }
+
+/* services */
+.svc-sec { position: relative; overflow: hidden; }
+.svc-sec::before { content: ""; position: absolute; right: -10%; top: -20%; width: 60%; aspect-ratio: 1; background: radial-gradient(closest-side, rgb(140 196 230 / .12), transparent); pointer-events: none; }
+.svc { border-top: 1px solid var(--line-d); counter-reset: s; }
+.svc a { position: relative; display: grid; grid-template-columns: 3.5em minmax(0, 1.25fr) minmax(0, 1fr) auto; gap: 8px 32px; align-items: center; padding: 30px 8px; border-bottom: 1px solid var(--line-d); transition: background .35s var(--ease), padding .35s var(--ease); }
+.svc a::before { counter-increment: s; content: "0" counter(s); font: 600 14px var(--latin); color: var(--ai-l); }
+.svc a:hover { background: rgb(255 255 255 / .05); padding-inline: 20px; }
+.svc .pair { color: #fff; }
+.svc b { font-size: 17px; display: block; }
+.svc small { display: block; font-size: 13px; color: #B9C7DD; margin-top: 2px; }
+.svc .price { display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--yama); white-space: nowrap; font-weight: 700; }
+.svc .price svg { width: 40px; height: 40px; padding: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3); color: #fff; transition: background .3s, box-shadow .3s, border-radius .35s var(--ease), transform .3s var(--ease); }
+.svc a:hover .price svg { background: var(--shu); box-shadow: none; border-radius: 0; transform: translateX(3px); }
+.svc-note { font-size: 13px; color: #B9C7DD; margin-top: 20px; }
+
+/* who we are */
+.who { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 88px); align-items: center; }
+.values { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; }
+.values div { background: #fff; padding: clamp(22px, 3vw, 32px); display: flex; flex-direction: column; gap: 10px; min-height: 200px; transition: background .3s; }
+.values div:hover { background: var(--paper); }
+.values .k { font: 600 12px/1 var(--latin); letter-spacing: .14em; text-transform: uppercase; color: var(--ai); }
+.values b { font: 700 22px/1.35 var(--serif); color: var(--navy); }
+.values span { font-size: 14px; line-height: 1.7; color: var(--mute); }
+.values div:first-child { background: var(--navy); }
+.values div:first-child b { color: #fff; }
+.values div:first-child span { color: #C9D5E8; }
+.values div:first-child .k { color: var(--ai-l); }
+.values div:first-child .k::after { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--shu); margin-left: 8px; vertical-align: 1px; }
+.who-copy { display: flex; flex-direction: column; gap: 20px; }
+.who-copy p.body { color: #3B4552; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { font-size: 13px; font-weight: 500; padding: 5px 12px; border-radius: 999px; background: var(--paper2); color: var(--sumi); }
+.who-copy .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* flow */
+.flow-sec { background: var(--paper); }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; position: relative; }
+.steps::before { content: ""; position: absolute; top: 31px; left: 32px; right: 32px; height: 1px; background: repeating-linear-gradient(90deg, #B8BFCC 0 6px, transparent 6px 12px); }
+.step { position: relative; display: flex; flex-direction: column; gap: 10px; }
+.step .dot { width: 64px; height: 64px; display: grid; place-items: center; background: #fff; border: 1px solid var(--rule); border-radius: 14px; font: 600 20px var(--latin); color: var(--navy); }
+.step:first-child .dot { background: var(--shu); border-color: var(--shu); color: #fff; }
+.step small { font: 600 12px var(--latin); letter-spacing: .14em; color: var(--ai); margin-top: 8px; }
+.step b { font-size: 18px; }
+.step p { font-size: 14px; color: var(--mute); line-height: 1.7; }
+
+/* faq */
+.faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
+.faq { border-top: 1px solid var(--rule); }
+.faq details { border-bottom: 1px solid var(--rule); }
+.faq summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 28px 1fr 24px; gap: 12px; align-items: center; padding: 22px 0; font-weight: 700; font-size: 17px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: "Q"; font: 600 20px var(--latin); color: var(--shu-d); }
+.faq summary::after { content: ""; width: 14px; height: 14px; justify-self: center; background: linear-gradient(var(--navy), var(--navy)) center/14px 2px no-repeat, linear-gradient(var(--navy), var(--navy)) center/2px 14px no-repeat; transition: transform .3s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq summary:hover { color: var(--navy); }
+.faq .a { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 0 36px 24px 0; color: #3B4552; font-size: 15px; }
+.faq .a::before { content: "A"; font: 600 20px/1.5 var(--latin); color: var(--ai); }
+.more { display: flex; flex-direction: column; gap: 4px; margin-top: 28px; }
+.more a { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ai); min-height: 44px; }
+.more a:hover { color: var(--navy); }
+
+/* contact */
+.contact { position: relative; overflow: hidden; background: var(--navy-deep); }
+.contact::before { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 120% at 100% 0%, #2A4A8A, transparent 60%); }
+.contact .in { position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.contact h2 { font-size: clamp(30px, 4vw, 46px); }
+.contact-box { background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .14); border-radius: 16px; padding: clamp(24px, 3vw, 36px); display: flex; flex-direction: column; gap: 18px; }
+.contact-box .btn { width: 100%; min-height: 60px; font-size: 19px; }
+.contact-box ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #C9D5E8; }
+.contact-box li { display: flex; gap: 10px; align-items: center; }
+.contact-box li::before { content: ""; width: 6px; height: 6px; background: var(--shu); flex: none; }
+.tel { font: 600 22px var(--latin); letter-spacing: .04em; color: #fff; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / .14); }
+.tel small { display: block; font: 400 13px var(--sans); color: #B9C7DD; letter-spacing: 0; }
+
+/* footer */
+.foot { background: var(--navy-deep); color: #B9C7DD; font-size: 14px; border-top: 1px solid rgb(255 255 255 / .1); }
+.foot .in { display: grid; grid-template-columns: auto 1fr; gap: 24px 64px; padding-block: 56px 40px; }
+.foot .logo { width: 140px; }
+.foot nav { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px 24px; align-content: start; }
+.foot .in { align-items: start; }
+.foot nav a:hover { color: #fff; }
+.foot .end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 24px; border-top: 1px solid rgb(255 255 255 / .1); font-size: 13px; }
+
+.stickycta { display: none; }
+
+/* reveal */
+.js .rv { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--d, 0) * 80ms); }
+.js .rv.on { opacity: 1; transform: none; }
+
+/* opening: large logo, the dot grows, the letters leave, the dot stays */
+.intro { display: none; }
+html.intro-on .intro { display: block; position: fixed; inset: 0; z-index: 70; pointer-events: none; }
+.intro svg { position: absolute; left: 50%; top: 50%; width: min(72vw, 660px); height: auto; translate: -50% -58%; overflow: visible; }
+.intro .L { transform-box: fill-box; transform-origin: 50% 100%; }
+.idot { position: absolute; background: var(--shu); transform-origin: 50% 50%; opacity: 0; }
+.idot::before, .idot::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--shu); opacity: 0; }
+.skip { display: none; }
+html.intro-on .skip { display: inline-flex; position: fixed; right: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vw, 32px); z-index: 75; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid rgb(255 255 255 / .4); border-radius: 6px; background: rgb(20 38 75 / .35); color: #fff; font: 600 15px/1 var(--latin); letter-spacing: .04em; cursor: pointer; transition: background .25s, border-color .25s, opacity .6s var(--ease); }
+html.intro-on .skip:hover { background: rgb(255 255 255 / .12); border-color: #fff; }
+html.intro-on .skip.gone { opacity: 0; pointer-events: none; }
+.idot.pulse::before { animation: iring 2.2s cubic-bezier(.2,.7,.2,1) infinite; }
+.idot.pulse::after { animation: iring 2.2s cubic-bezier(.2,.7,.2,1) 1.1s infinite; }
+@keyframes iring { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(3.4); opacity: 0; } }
+html.intro-on .site, html.intro-on .hero-copy, html.intro-on .scrollcue, html.intro-on .needs-wrap .in, html.intro-on #gl { transition: opacity 1.4s var(--ease), translate 1.4s var(--ease), background .35s, box-shadow .35s; }
+html.intro-on .hero-copy { transition-delay: .25s; }
+html.intro-on .needs-wrap .in { transition-delay: .55s; }
+html.intro-on #gl { transition-duration: 2.4s; transition-delay: 0s; }
+html.hold-field #gl { opacity: 0; }
+html.no-trans .site, html.no-trans .hero-copy, html.no-trans .scrollcue, html.no-trans .needs-wrap .in, html.no-trans #gl, html.no-trans .rv { transition: none !important; }
+html.hold-page .site { opacity: 0; translate: 0 -16px; }
+html.hold-page .hero-copy { opacity: 0; translate: 0 28px; }
+html.hold-page .scrollcue { opacity: 0; }
+html.hold-page .needs-wrap .in { opacity: 0; translate: 0 48px; }
+
+@media (max-width: 64rem) {
+  .site nav { display: none; }
+  .site .lang { margin-left: auto; }
+  .needs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc a { grid-template-columns: 2.5em minmax(0, 1fr) auto; }
+  .svc a > div { grid-column: 2; }
+  .svc .price { grid-column: 3; grid-row: 1 / span 2; }
+  .who, .faq-grid, .contact .in { grid-template-columns: minmax(0, 1fr); }
+  .meaning { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+  .steps::before { display: none; }
+}
+@media (max-width: 40rem) {
+  .intro svg { top: 24%; width: 76vw; }
+  .site .in { height: 64px; gap: 12px; }
+  .site .logo { width: 108px; }
+  .site .btn { display: none; }
+  .hero .in { padding-bottom: 150px; }
+  .hero .btns .btn { flex: 1 1 100%; }
+  .scrollcue { display: none; }
+  .needs { gap: 10px; grid-template-columns: minmax(0, 1fr); }
+  .need small { display: none; }
+  .need { padding: 18px; gap: 10px; }
+  .proof { gap: 28px 20px; }
+  .values { grid-template-columns: minmax(0, 1fr); }
+  .corner { grid-template-columns: minmax(0, 1fr); }
+  .values div { min-height: 0; }
+  .svc a { grid-template-columns: minmax(0, 1fr) auto; padding: 24px 0; }
+  .svc a::before { display: none; }
+  .svc a > div, .svc .pair { grid-column: 1; }
+  .svc .price { grid-column: 2; grid-row: 1 / span 2; }
+  .svc .price span { display: none; }
+  .svc a:hover { padding-inline: 0; }
+  .steps { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+  .step { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; row-gap: 2px; }
+  .step .dot { width: 52px; height: 52px; grid-row: 1 / span 3; font-size: 17px; }
+  .step small { margin-top: 0; }
+  .foot .in { grid-template-columns: minmax(0, 1fr); }
+  .stickycta { display: flex; position: fixed; inset: auto 0 0; z-index: 40; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgb(255 255 255 / .96); backdrop-filter: blur(10px); border-top: 1px solid var(--rule); transform: translateY(110%); transition: transform .4s var(--ease); }
+  .stickycta.on { transform: none; }
+  .stickycta .btn-shu { flex: 1; }
+  body { padding-bottom: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .js .rv { opacity: 1; transform: none; }
+}
+/* mobile menu (all pages) */
+.menu-btn { display: none; }
+.drawer { display: none; }
+@media (max-width: 64rem) {
+  .menu-btn { all: unset; cursor: pointer; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; color: #fff; flex: none; }
+  .menu-btn:focus-visible { outline: 2px solid var(--shu); }
+  .menu-btn svg { width: 22px; height: 22px; }
+  .site.solid .menu-btn, .site.open .menu-btn { color: var(--sumi); }
+  .site .lang + .menu-btn, .site .btn + .menu-btn { margin-left: 0; }
+  .site:not(:has(.lang)) .menu-btn { margin-left: auto; }
+  .site:not(:has(.lang)) .btn-shu { margin-left: auto; }
+  .site:not(:has(.lang)) .btn-shu + .menu-btn { margin-left: 0; }
+  .drawer { display: block; position: fixed; inset: 0; z-index: 45; background: #fff; padding: 96px clamp(20px, 4vw, 40px) 40px; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .3s var(--ease), visibility 0s .3s; }
+  .drawer.on { opacity: 1; visibility: visible; transition: opacity .3s var(--ease); }
+  .site.open { background: #fff; box-shadow: 0 1px 0 var(--rule); }
+  .site.open .logo .lt { display: none; }
+  .site.open .logo .dk { display: block; }
+  .site.open .lang { border-color: var(--rule); }
+  .site.open .lang button { color: var(--sumi); }
+  .site.open .lang button[aria-pressed=true] { background: var(--navy); color: #fff; }
+  .drawer .grp { border-top: 1px solid var(--rule); padding-block: 18px; }
+  .drawer .grp > a, .drawer .grp > span { display: flex; align-items: center; gap: 10px; font: 700 18px/1.4 var(--sans); color: var(--navy); min-height: 44px; }
+  .drawer .grp > a::before, .drawer .grp > span::before { content: ""; width: 7px; height: 7px; background: var(--shu); flex: none; }
+  .drawer .grp div { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2px 20px; padding-left: 17px; }
+  .drawer .grp div a { font-size: 15px; color: var(--sumi); min-height: 40px; display: flex; align-items: center; }
+  .drawer .btn { width: 100%; margin-top: 12px; }
+}
+@media (max-width: 40rem) {
+  .site .lang + .menu-btn { margin-left: 4px; }
+  .site:not(:has(.lang)) .btn-shu + .menu-btn { margin-left: auto; }
+}
+
+.tbd { background: #FFF1CC; color: #6B4A00; border-radius: 3px; padding: 0 .2em; }
+</style>
+<script>
+document.documentElement.classList.add('js');
+/* opening sequence: only at the top of the page, and never for reduced motion */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) document.documentElement.classList.add('intro-on', 'hold-field', 'hold-page');
+</script>
+</head>
+<body>
+
+<div class="intro" aria-hidden="true">
+  <svg viewBox="-8 -8 1134 294" xmlns="http://www.w3.org/2000/svg"><g fill="#fff">
+    <g class="L"><path d="M0 0H198V40H120V274H78V40H0Z"/></g>
+    <g class="L"><path transform="translate(167 0)" d="M0 76H41V102C55 83 78 74 105 74H114V115H103C64 115 42 136 42 176V274H0Z"/></g>
+    <g class="L"><path transform="translate(307 0)" d="M0 76H42V190C42 220 59 238 87 238C115 238 135 217 135 187V76H177V274H136V253C123 269 102 278 78 278C30 278 0 246 0 194Z"/></g>
+    <g class="L"><path transform="translate(519 0)" d="M0 242L33 218C44 233 60 241 81 241C103 241 115 233 115 220C115 206 101 201 69 192C34 182 6 170 6 133C6 96 36 73 79 73C111 73 137 85 153 107L121 131C110 117 96 110 78 110C59 110 47 118 47 130C47 143 62 148 91 156C126 166 156 178 156 217C156 255 126 278 80 278C44 278 16 265 0 242Z"/></g>
+    <g class="L"><path transform="translate(700 0)" d="M32 0H74V76H113V114H74V208C74 230 83 237 103 237H114V274H96C55 274 32 254 32 212V114H0V76H32Z"/></g>
+    <g class="L"><path transform="translate(843 0)" d="M0 76H42V274H0Z"/></g>
+    <g class="L"><path transform="translate(921 0)" fill-rule="evenodd" d="M93 73C119 73 141 83 156 100V76H197V274H156V251C141 268 119 278 93 278C41 278 0 234 0 175.5C0 117 41 73 93 73ZM99 113C66 113 42 139 42 175.5C42 212 66 238 99 238C132 238 156 212 156 175.5C156 139 132 113 99 113Z"/></g>
+  </g></svg>
+  <div class="idot"></div>
+</div>
+<button type="button" class="skip" aria-label="オープニングをスキップ" data-en-aria-label="Skip the opening">Skip <span aria-hidden="true">&gt;</span></button>
+
+<a class="vh" href="#main">本文へ移動</a>
+<header class="site" id="top">
+  <div class="in">
+    <a href="#top" class="logo" aria-label="トラスティアパートナーズ トップ" data-en-aria-label="Trustia Partners home">
+      <img class="lt" src="logo/trustia-white.svg" alt="Trustia" width="1134" height="294">
+      <img class="dk" src="logo/trustia.svg" alt="Trustia" width="1134" height="294">
+    </a>
+    <nav aria-label="メイン" data-en-aria-label="Main">
+      <a href="#needs" data-en="Find by problem">お悩みから探す</a>
+      <a href="services/" data-en="Services">サービス</a>
+      <a href="company/" data-en="Company">企業情報</a>
+      <a href="faq/" data-en="FAQ">よくある質問</a>
+      <a href="recruit/" data-en="Recruit">採用情報</a>
+    </nav>
+    <div class="lang" role="group" aria-label="言語" data-en-aria-label="Language">
+      <button type="button" data-lang="ja" aria-pressed="true" lang="ja">JP</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+    <a class="btn btn-shu" href="contact/" data-en="Free consultation">無料相談</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="メニューを開く" data-en-aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-label="サイトメニュー">
+  <div class="grp"><a href="./">トップ</a></div>
+  <div class="grp"><a href="services/">サービス</a><div><a href="services/accounting/">経理・会計代行</a><a href="services/startup/">創業支援・会社設立</a><a href="services/advisory/">財務・経営コンサルティング</a><a href="services/online/">オンライン経理・財務顧問</a><a href="services/permits/">許認可申請・法務書類</a></div></div>
+  <div class="grp"><a href="company/">企業情報</a><div><a href="company/">事業部</a><a href="company/message/">トップメッセージ</a><a href="company/overview/">会社概要</a></div></div>
+  <div class="grp"><a href="faq/">よくある質問</a></div>
+  <div class="grp"><a href="news/">お知らせ</a></div>
+  <div class="grp"><a href="recruit/">採用情報</a></div>
+  <a class="btn btn-shu" href="contact/">無料相談のご予約 <span class="ar" aria-hidden="true">→</span></a>
+</div>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="hero-copy">
+      <p class="pair rv">Trust <i>×</i> Partnership</p>
+      <h1 id="hero-title" class="rv" style="--d:1">信頼を、<br>経営の力に<span class="sq" aria-hidden="true"></span><span class="vh">。</span></h1>
+      <p class="sub rv" style="--d:2" data-en="Bookkeeping, startup, finance and permits through one window. The outsourced accounting department for sole proprietors and small businesses.">経理・創業・財務・許認可まで、ひとつの窓口で。<br>個人事業主・中小企業の「社外の経理部」です。</p>
+      <div class="btns rv" style="--d:3">
+        <a class="btn btn-shu" href="#contact"><span data-en="Book a free consultation">無料相談のご予約</span><span class="ar" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="services/" data-en="All services">サービス一覧</a>
+      </div>
+    </div>
+  </div>
+  <div class="scrollcue" aria-hidden="true">SCROLL</div>
+</section>
+
+<section class="needs-wrap" id="needs" aria-labelledby="needs-title">
+  <div class="in">
+    <div class="needs-card rv">
+      <div class="top">
+        <div class="head" style="margin:0">
+          <span class="eyebrow">Find by problem</span>
+          <h2 id="needs-title" data-en="What can we help you with?">どんなことでお困りですか？</h2>
+        </div>
+        <p class="lead" style="max-width:26em" data-en="Pick the closest worry. Each one leads to the service that fits.">近いお悩みを選んでください。ぴったりのサービスをご案内します。</p>
+      </div>
+      <div class="needs">
+        <a class="need rv" style="--d:1" href="services/accounting/"><span class="no">01</span><b data-en="Receipts pile up; I rush before every filing">領収書が溜まり、毎年申告前に慌てている</b><small data-en="Tax filing by our partner tax accountant">申告は提携税理士が担当</small><span class="go"><span data-en="Accounting outsourcing">経理・会計代行</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
+        <a class="need rv" style="--d:2" href="services/startup/"><span class="no">02</span><b data-en="I want to start a company, with loans or subsidies">会社を立ち上げたい。融資や補助金も相談したい</b><small data-en="Registration by our partner judicial scrivener">登記は提携司法書士が担当</small><span class="go"><span data-en="Startup and incorporation">創業支援・会社設立</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
+        <a class="need rv" style="--d:3" href="services/advisory/"><span class="no">03</span><b data-en="Figures come late; cash-flow calls are hard">数字が出るのが遅く、資金繰りの判断が難しい</b><small data-en="Outsourced CFO">社外CFOとして伴走</small><span class="go"><span data-en="Financial consulting">財務・経営コンサルティング</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
+        <a class="need rv" style="--d:1" href="services/online/"><span class="no">04</span><b data-en="No expert nearby I can easily ask">近くに気軽に相談できる専門家がいない</b><small data-en="From anywhere in Japan">全国どこからでもオンラインで</small><span class="go"><span data-en="Online advisory">オンライン経理・財務顧問</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
+        <a class="need rv" style="--d:2" href="services/permits/"><span class="no">05</span><b data-en="I need a construction or second-hand dealer permit">建設業・古物商などの許可を取りたい、更新したい</b><small data-en="Applications by our partner administrative scrivener">申請は提携行政書士と連携</small><span class="go"><span data-en="Permit support">許認可サポート</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
+        <a class="need alt rv" style="--d:3" href="contact/"><span class="no">?</span><b data-en="Not sure which one fits?">どれに当てはまるか分からない</b><ul><li data-en="Online OK">オンライン可</li><li data-en="Reply in 2 business days">2営業日以内に返信</li><li data-en="No pushy sales">無理な勧誘なし</li></ul><span class="go"><span data-en="Just tell us your situation">まずは状況をお聞かせください</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="proof-sec" aria-label="トラスティアの約束" data-en-aria-label="Our commitments">
+  <div class="in proof">
+    <div class="rv"><p class="num"><span data-count="10">10</span><small data-en="th">日</small></p><p data-en="Monthly figures delivered by the 10th of the next month">翌月10日までに、月次の数字をお届け</p></div>
+    <div class="rv" style="--d:1"><p class="num"><span data-count="1">1</span><small data-en="window">つの窓口</small></p><p data-en="Five divisions and partner professionals as One Team">5事業部と提携士業が One Team で対応</p></div>
+    <div class="rv" style="--d:2"><p class="num"><span data-count="2">2</span><small data-en="business days">営業日</small></p><p data-en="Our reply time for every enquiry">お問い合わせへの返信の目安</p></div>
+    <div class="rv" style="--d:3"><p class="num"><span data-en="Fixed">月額</span><small data-en="monthly fee">定額</small></p><p data-en="Clear fees designed for small businesses">小規模事業者向けのわかりやすい料金</p></div>
+  </div>
+</section>
+
+<section class="in pad" id="cornerstone" aria-labelledby="corner-title">
+  <div class="corner">
+    <figure class="blocks rv" style="margin:0" aria-hidden="true"><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i class="cs" style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><figcaption data-en="Every block is laid from the cornerstone.">すべては、礎の一石から積み上がる。</figcaption></figure>
+    <div class="corner-copy rv" style="--d:1">
+      <span class="eyebrow">Cornerstone</span>
+      <p class="pair">Compliance <i>=</i> Foundation</p>
+      <h2 id="corner-title" data-en="The vermilion square is a cornerstone<span class='sq' aria-hidden='true'></span>">朱の四角は、<br>経営の「礎」<span class="sq" aria-hidden="true"></span></h2>
+      <p class="body" data-en="The vermilion square on the i of our logo is the shape of a cornerstone: the first stone laid, the one everything else rests on. Accurate numbers and honest work are the foundation we lay under your business, so you can build on it with confidence. That promise is kept in one square.">ロゴの i に置いた朱の正方形は、建物を最初に支える礎石（いしずえ）のかたちです。正確な数字と誠実な対応を土台として据え、その上でお客様が安心して経営を積み上げていける。その約束を、ひとつの四角に込めました。</p>
+      <div class="meaning">
+        <div><b data-en="Foundation">土台</b><span data-en="Accurate bookkeeping and monthly figures you can build on.">正確な記帳と、毎月の数字。</span></div>
+        <div><b data-en="Promise">約束</b><span data-en="What we take on, we see through.">引き受けたことは、最後まで。</span></div>
+        <div><b data-en="Support">支え</b><span data-en="Right beside the owner, for every decision.">経営判断を、いちばん近くで。</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark svc-sec" id="services" aria-labelledby="svc-title">
+  <div class="in pad">
+    <div class="head rv">
+      <span class="eyebrow">Services</span>
+      <h2 id="svc-title" data-en="Five services, one window">5つのサービスを、ひとつの窓口で</h2>
+      <p class="lead" data-en="Each division has its own expertise, and every client is served by One Team.">それぞれ独立した専門性を持つ5つの事業部が、お客様一社一社に One Team で対応します。</p>
+    </div>
+    <div class="svc">
+      <a href="services/accounting/" class="rv"><p class="pair">Bookkeeping <i>&lt;</i> Management Support</p><div><b data-en="Accounting outsourcing">経理・会計代行</b><small data-en="Bookkeeping, monthly close, cloud accounting set-up · tax filing with our partner tax accountant">記帳代行・月次決算・クラウド会計導入 ／ 申告は提携税理士と連携</small></div><span class="price"><span data-en="Details">詳しく見る</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
+      <a href="services/startup/" class="rv"><p class="pair">Start-up <i>&lt;</i> Start-line</p><div><b data-en="Startup and incorporation">創業支援・会社設立</b><small data-en="Incorporation, startup loans, subsidies · registration with our partner judicial scrivener">設立手続き・創業融資・補助金 ／ 登記は提携司法書士と連携</small></div><span class="price"><span data-en="Details">詳しく見る</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
+      <a href="services/advisory/" class="rv"><p class="pair">Data <i>&lt;</i> Decision</p><div><b data-en="Financial consulting">財務・経営コンサルティング</b><small data-en="Cash flow, financial analysis, succession · as your outsourced CFO">資金繰り改善・財務分析・事業承継 ／ 社外CFO</small></div><span class="price"><span data-en="Details">詳しく見る</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
+      <a href="services/online/" class="rv"><p class="pair">Anywhere<i>,</i> Anytime</p><div><b data-en="Online advisory">オンライン経理・財務顧問</b><small data-en="Light / Standard / Premium · financial health check">ライト／スタンダード／プレミアム ／ 財務健康診断</small></div><span class="price"><span data-en="Details">詳しく見る</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
+      <a href="services/permits/" class="rv"><p class="pair">Compliance <i>=</i> Foundation</p><div><b data-en="Permits and legal documents">許認可申請・法務書類</b><small data-en="Construction, food, second-hand dealer permits · with our partner administrative scrivener">建設業・飲食業・古物商など ／ 申請は提携行政書士と連携</small></div><span class="price"><span data-en="Details">詳しく見る</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></span></a>
+    </div>
+    <p class="svc-note" data-en="Fees follow a clear monthly or fixed scheme; we give a written quote before anything starts.">料金は月額制・定額制。ご契約前に、内容と金額を書面でご提示します。</p>
+  </div>
+</section>
+
+<section class="in pad" id="about" aria-labelledby="who-title">
+  <div class="who">
+    <div class="values rv">
+      <div><span class="k">Trust</span><b data-en="Trust and integrity">信頼と誠実</b><span data-en="We keep our promises, and say plainly what we cannot do.">約束を守り、できないことは正直にお伝えします。</span></div>
+      <div><span class="k">Quality</span><b data-en="Expertise and quality">専門性と品質</b><span data-en="Accurate numbers and sound knowledge.">正確な数字と、確かな知識にこだわります。</span></div>
+      <div><span class="k">Partnership</span><b data-en="Partnership">伴走と共創</b><span data-en="Not a contractor, but a partner beside the owner.">代行者ではなく、経営者のいちばん近くで共に走ります。</span></div>
+      <div><span class="k">Change</span><b data-en="Embracing change">変化への挑戦</b><span data-en="Better ways of working through cloud and systems.">クラウドと仕組みで、より良い方法を選びます。</span></div>
+    </div>
+    <div class="who-copy rv" style="--d:1">
+      <span class="eyebrow">Who we are</span>
+      <p class="pair">Trust <i>×</i> Partnership</p>
+      <h2 id="who-title" data-en="The experts closest to your management.">経営のいちばん近くにいる専門家集団。</h2>
+      <p class="body" data-en="What we look after is not just ledgers and receipts, but the record of your business. A team, not one person, so work never stops when someone is away; cloud accounting keeps it accurate and fast.">お預かりするのは、帳簿や領収書ではなく、事業のすべてが刻まれた「経営の記録」です。担当者ひとりに任せないチーム制と、クラウド会計の活用で、正確さとスピードを両立します。</p>
+      <div class="chips"><span>freee</span><span data-en="Money Forward Cloud">マネーフォワード クラウド</span><span data-en="Partner tax accountants">提携税理士</span><span data-en="Judicial scriveners">司法書士</span><span data-en="Administrative scriveners">行政書士</span></div>
+      <div class="btns"><a class="btn btn-line" href="company/message/" data-en="Top message">トップメッセージ</a><a class="btn btn-line" href="company/overview/" data-en="Company overview">会社概要</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="flow-sec" aria-labelledby="flow-title">
+  <div class="in pad">
+    <div class="head rv">
+      <span class="eyebrow">Flow</span>
+      <h2 id="flow-title" data-en="From first call to getting started">ご相談から開始まで</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="dot">1</span><small>STEP 1</small><b data-en="Free consultation">無料相談</b><p data-en="Online or in person. We reply within 2 business days.">オンライン／訪問。2営業日以内にご返信します。</p></div>
+      <div class="step rv" style="--d:1"><span class="dot">2</span><small>STEP 2</small><b data-en="Hearing">ヒアリング・現状の確認</b><p data-en="We listen to your situation and sort out what matters first.">現状とご希望を伺い、課題を整理します。</p></div>
+      <div class="step rv" style="--d:2"><span class="dot">3</span><small>STEP 3</small><b data-en="Proposal and quote">ご提案・お見積り</b><p data-en="A written quote. No obligation to sign.">お見積りは書面で。ご契約の義務はありません。</p></div>
+      <div class="step rv" style="--d:3"><span class="dot">4</span><small>STEP 4</small><b data-en="Support begins">ご契約・サポート開始</b><p data-en="One window for everything from day one.">開始後も、窓口はひとつです。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="in pad" id="faq" aria-labelledby="faq-title">
+  <div class="faq-grid">
+    <div class="head rv" style="position:sticky;top:110px">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faq-title" data-en="Frequently asked questions">よくある質問</h2>
+      <p class="lead" data-en="A few of the questions we hear most often.">よくいただくご質問から、いくつかご紹介します。</p>
+      <div class="more" id="more">
+        <a href="faq/" data-en="All questions →">よくある質問をすべて見る →</a>
+        <a href="news/" data-en="News →">お知らせ →</a>
+        <a href="recruit/" data-en="Recruit: become a trusted expert →">採用情報：信頼される専門家へ →</a>
+      </div>
+    </div>
+    <div class="faq rv" style="--d:1">
+      <details><summary data-en="Can you also handle my tax return?">確定申告まで任せられますか？</summary><p class="a" data-en="Preparing tax returns is reserved for tax accountants, so our partner tax accountant handles it, with Trustia as your single window.">税務申告書の作成・税務相談は税理士の独占業務のため、当社の提携税理士と連携してワンストップでご支援します。窓口は当社に一本化できます。</p></details>
+      <details><summary data-en="Is the consultation really free?">相談は本当に無料ですか？</summary><p class="a" data-en="Yes. We charge nothing for consultation or quotes, and there is no pushy selling.">はい。ご相談・お見積りの段階では費用はいただきません。無理な勧誘も一切行いません。</p></details>
+      <details><summary data-en="Can I use you if I live far away?">遠方でも依頼できますか？</summary><p class="a" data-en="Yes. By sharing cloud accounting data we can support you online from anywhere in Japan, often more promptly than face to face. In-person meetings are available on request.">はい。クラウド会計のデータを共有することで、全国どこからでもオンラインで、対面と遜色ないタイムリーなご支援が可能です。ご希望に応じて対面でのご相談も承ります。</p></details>
+      <details><summary data-en="I already have a tax accountant. Can I still use you?">顧問税理士がすでにいますが、利用できますか？</summary><p class="a" data-en="Yes. Your accountant keeps the tax filing, and we take on the management side: financial analysis and cash flow.">はい。税務申告は顧問税理士様にお任せしたまま、財務分析や資金繰りなど「経営寄り」の支援を当社が担う形でご利用いただけます。</p></details>
+      <details><summary data-en="Which cloud accounting software should I choose?">会計ソフトはどれを選べばよいですか？</summary><p class="a" data-en="It depends on your business, volume and the services you want to connect. We compare freee, Money Forward Cloud and others and suggest the right fit, or work with what you already use.">事業内容、取引量、連携したいサービスによって最適なソフトは異なります。freee、マネーフォワード クラウド等を比較してご提案します。既にお使いのソフトを活かしたご支援も可能です。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="dark contact" id="contact" aria-labelledby="contact-title">
+  <div class="in pad">
+    <div class="head rv" style="margin:0">
+      <span class="eyebrow">Contact</span>
+      <h2 id="contact-title" data-en="Tell us your worry, just as it is.">お悩みをそのまま、<br>お聞かせください。</h2>
+      <p class="lead" data-en="Even “I don’t know where to start” is a fine first message.">「何から相談すればいいか分からない」というご相談からで構いません。</p>
+    </div>
+    <div class="contact-box rv" style="--d:1">
+      <a class="btn btn-shu" href="contact/"><span data-en="Book a free consultation">無料相談のご予約</span><span class="ar" aria-hidden="true">→</span></a>
+      <ul>
+        <li data-en="No pushy sales, ever">無理な勧誘は一切行いません</li>
+        <li data-en="Reply within 2 business days">2営業日以内にご返信します</li>
+        <li data-en="Online or in person">オンライン・訪問どちらも可</li>
+      </ul>
+      <p class="tel">TEL 00-0000-0000<small data-en="Hours to be confirmed (●●)">受付時間 ●●（確定後に掲載）</small></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="in">
+    <img class="logo" src="logo/trustia-white.svg" alt="Trustia" width="1134" height="294">
+    <nav aria-label="フッター" data-en-aria-label="Footer">
+      <a href="company/" data-en="Business divisions">事業部</a><a href="company/message/" data-en="Top message">トップメッセージ</a><a href="company/overview/" data-en="Company overview">会社概要</a>
+      <a href="services/" data-en="All services">サービス一覧</a><a href="services/accounting/" data-en="Accounting outsourcing">経理・会計代行</a><a href="services/startup/" data-en="Startup support">創業支援・会社設立</a><a href="services/advisory/" data-en="Financial consulting">財務・経営コンサルティング</a>
+      <a href="services/online/" data-en="Online advisory">オンライン経理・財務顧問</a><a href="services/permits/" data-en="Permits and legal">許認可申請・法務書類</a><a href="faq/" data-en="FAQ">よくある質問</a><a href="news/" data-en="News">お知らせ</a><a href="recruit/" data-en="Recruit">採用情報</a>
+      <a href="contact/" data-en="Contact">お問い合わせ</a><a href="privacy/" data-en="Privacy policy">プライバシーポリシー</a>
+    </nav>
+    <div class="end">
+      <p data-en="Trustia Partners Co., Ltd. · 〒000-0000 address to be confirmed (●●)">トラスティアパートナーズ株式会社 ／ 〒000-0000 ●●県●●市●●町0-0 ●●ビル0階</p>
+      <p>©Trustia Partners Co., Ltd.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="stickycta" aria-label="無料相談" data-en-aria-label="Free consultation">
+  <a class="btn btn-shu" href="contact/" data-en="Book a free consultation">無料相談のご予約</a>
+  <a class="btn btn-line" href="tel:0000000000" data-en="Call">電話</a>
+</div>
+
+<script>
+/* Language: Japanese in markup, English in [data-en]; attributes via data-en-<attr>. */
+(function () {
+  const KEY = 'trustia-lang', ATTRS = ['aria-label', 'alt', 'content', 'title'];
+  const ja = new WeakMap(), jaAttr = new WeakMap();
+  const textNodes = [...document.querySelectorAll('[data-en]')];
+  textNodes.forEach((n) => ja.set(n, n.innerHTML));
+  const attrNodes = [...document.querySelectorAll(ATTRS.map((a) => `[data-en-${a}]`).join(','))];
+  attrNodes.forEach((n) => { const s = {}; ATTRS.forEach((a) => { if (n.hasAttribute(`data-en-${a}`)) s[a] = n.getAttribute(a) || ''; }); jaAttr.set(n, s); });
+  function apply(lang) {
+    const en = lang === 'en';
+    document.documentElement.lang = en ? 'en' : 'ja';
+    textNodes.forEach((n) => { n.innerHTML = en ? n.dataset.en : ja.get(n); });
+    attrNodes.forEach((n) => { const s = jaAttr.get(n); Object.keys(s).forEach((a) => n.setAttribute(a, en ? n.getAttribute(`data-en-${a}`) : s[a])); });
+    document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+  let start = 'ja';
+  try { start = localStorage.getItem(KEY) || 'ja'; } catch (e) {}
+  const asked = new URLSearchParams(location.search).get('lang');
+  if (asked === 'en' || asked === 'ja') start = asked;
+  document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => apply(b.dataset.lang)));
+  apply(start);
+})();
+
+
+/* Mobile menu */
+(function () {
+  const btn = document.querySelector('.menu-btn'), drawer = document.getElementById('drawer'), header = document.querySelector('.site');
+  if (!btn || !drawer) return;
+  const set = (open) => {
+    btn.setAttribute('aria-expanded', String(open));
+    drawer.classList.toggle('on', open); header.classList.toggle('open', open);
+    document.documentElement.style.overflow = open ? 'hidden' : ''; drawer.inert = !open;
+  };
+  drawer.inert = true;
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  drawer.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('on')) { set(false); btn.focus(); } });
+})();
+
+/* Header state, sticky CTA, reveals, count-up */
+(function () {
+  const header = document.querySelector('.site'), sticky = document.querySelector('.stickycta'), hero = document.querySelector('.hero');
+  const onScroll = () => {
+    const y = scrollY, h = hero.offsetHeight;
+    header.classList.toggle('solid', y > h - 90);
+    sticky.classList.toggle('on', y > h * 0.6);
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('on'); io.unobserve(e.target);
+    e.target.querySelectorAll('[data-count]').forEach((el) => {
+      if (reduce) return;
+      const end = +el.dataset.count, t0 = performance.now(), dur = 1200;
+      const tick = (t) => { const p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+})();
+</script>
+
+<script>
+/* Opening: the large logo appears and its dot slowly grows, in place, to the
+   size of the hero's cornerstone. The letters fade, the page appears around
+   it, and the dot never moves: it simply becomes the square in the scene.
+   "Skip >" (or a scroll or key) goes straight to that final state. */
+(function () {
+  const H = document.documentElement;
+  const intro = document.querySelector('.intro'), skipBtn = document.querySelector('.skip');
+  if (!H.classList.contains('intro-on')) { intro.remove(); skipBtn.remove(); window.__sealCmd = { land: true }; return; }
+  const svg = intro.querySelector('svg'), dot = intro.querySelector('.idot'), letters = [...svg.querySelectorAll('.L')];
+  const E = 'cubic-bezier(.2,.7,.2,1)', anims = [], timers = [];
+  let done = false;
+  H.style.overflow = 'hidden';
+  scrollTo(0, 0);
+
+  // the dot sits on the logo's i; its centre is where the cornerstone will live
+  const r = svg.getBoundingClientRect(), k = r.width / 1134, s0 = 42 * k;
+  const cx = r.left + (851 + 21) * k, cy = r.top + (8 + 21) * k;
+  Object.assign(dot.style, { left: cx - s0 / 2 + 'px', top: cy - s0 / 2 + 'px', width: s0 + 'px', height: s0 + 'px' });
+  window.__sealAt = { x: cx, y: cy };
+
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const run = (el, kf, o) => { const a = el.animate(kf, { fill: 'both', ...o }); anims.push(a); return a; };
+
+  // 1. the logo arrives, letter by letter; the dot sets on the i
+  letters.forEach((l, i) => run(l, [{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], { duration: 1200, delay: 200 + i * 80, easing: E }));
+  run(dot, [{ opacity: 0, transform: 'scale(.4)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 900, delay: 900, easing: E });
+
+  // 2. the dot slowly grows to the cornerstone's final size (known once the scene is ready)
+  function grow(tries) {
+    const fin = window.__sealSize;
+    if (!fin && tries < 12) { at(100, () => grow(tries + 1)); return; }
+    const scale = fin ? fin / s0 : 2;
+    dot.classList.add('pulse');
+    run(dot, [{ transform: 'scale(1)' }, { transform: `scale(${scale})` }], { duration: 2600, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' });
+  }
+  at(1800, () => grow(0));
+
+  // 3. the field rises softly; the letters fade away and leave the dot
+  at(2600, () => H.classList.remove('hold-field'));
+  letters.forEach((l, i) => run(l, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-24px)' }],
+      { duration: 1400, delay: 3300 + i * 90, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }));
+
+  // 4. the page appears around the dot, which becomes the square in the scene
+  at(4700, () => finish(false));
+
+  function finish(instant) {
+    if (done) return; done = true; unbind();
+    timers.forEach(clearTimeout);
+    window.__sealCmd = { land: true };
+    skipBtn.classList.add('gone');
+    if (instant) {
+      anims.forEach((a) => a.cancel());
+      H.classList.add('no-trans');
+      intro.remove();
+      H.classList.remove('hold-page', 'hold-field');
+      requestAnimationFrame(() => requestAnimationFrame(() => H.classList.remove('no-trans')));
+    } else {
+      H.classList.remove('hold-page');
+      // the 3D square takes over on the next frames; then the dot can go
+      let waited = 0;
+      (function handOver() {
+        if (window.__sealLanded) { setTimeout(() => { dot.classList.remove('pulse'); dot.style.visibility = 'hidden'; }, 80); return; }
+        if ((waited += 100) > 4000) { dot.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 800, fill: 'forwards' }); return; }
+        setTimeout(handOver, 100);
+      })();
+      setTimeout(() => intro.remove(), 2400);
+    }
+    H.style.overflow = '';
+    setTimeout(() => skipBtn.remove(), 700);
+  }
+  const skip = () => finish(true);
+  skipBtn.addEventListener('click', skip);
+  const evs = ['wheel', 'keydown', 'touchmove'];
+  function unbind() { evs.forEach((e) => removeEventListener(e, skip)); }
+  evs.forEach((e) => addEventListener(e, skip, { passive: true }));
+})();
+</script>
+
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+<script type="module">
+/* Hero: "the ledger and the seal".
+   A calm field of square points (records) breathes like a sheet of numbers.
+   A few points rise and gather into one vermilion square: the promise, kept.
+   Pointer makes a soft ripple. Scrolling flattens the field into order. */
+import * as THREE from 'three';
+
+const canvas = document.getElementById('gl');
+const hero = canvas.parentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+catch (e) { canvas.remove(); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x000000, 0);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+const world = new THREE.Group(); scene.add(world);
+
+/* ledger field */
+const COLS = 120, ROWS = 64, SX = 0.26, SZ = 0.26;
+const N = COLS * ROWS;
+const pos = new Float32Array(N * 3), seed = new Float32Array(N);
+for (let r = 0, i = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++, i++) {
+  pos[i * 3] = (c - COLS / 2) * SX; pos[i * 3 + 1] = 0; pos[i * 3 + 2] = (r - ROWS / 2) * SZ;
+  seed[i] = Math.random();
+}
+const fieldGeo = new THREE.BufferGeometry();
+fieldGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+fieldGeo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
+
+const uniforms = {
+  uTime: { value: 0 }, uFlat: { value: 0 }, uPx: { value: renderer.getPixelRatio() },
+  uPointer: { value: new THREE.Vector3(99, 0, 99) }, uPulse: { value: 0 },
+};
+const fieldMat = new THREE.ShaderMaterial({
+  uniforms, transparent: true, depthWrite: false,
+  vertexShader: /* glsl */`
+    uniform float uTime, uFlat, uPx, uPulse; uniform vec3 uPointer;
+    attribute float aSeed; varying float vA; varying float vHi;
+    float wave(vec3 p, float t) {
+      return sin(p.x * .42 + t * .55) * .28 + sin(p.z * .55 - t * .38) * .22 + sin((p.x + p.z) * .23 + t * .3) * .25;
+    }
+    void main() {
+      vec3 p = position; float t = uTime;
+      float amp = mix(1., .12, uFlat);
+      p.y = wave(p, t) * amp;
+      float d = distance(p.xz, uPointer.xz);
+      p.y += exp(-d * d * .35) * .55 * sin(d * 2.4 - t * 3.) * uPulse;
+      vec4 mv = modelViewMatrix * vec4(p, 1.);
+      gl_Position = projectionMatrix * mv;
+      vHi = step(.972, aSeed);
+      gl_PointSize = (mix(2.4, 3.8, vHi) + p.y * 1.4) * uPx * (13. / -mv.z);
+      float depth = smoothstep(24., 4., -mv.z);
+      float edge = smoothstep(15.5, 9., abs(position.x)) * smoothstep(8.3, 4., abs(position.z + 1.));
+      vA = depth * edge * (.5 + p.y * .55 + vHi * .4);
+    }`,
+  fragmentShader: /* glsl */`
+    varying float vA; varying float vHi;
+    void main() {
+      vec3 c = mix(vec3(.86, .91, .97), vec3(.55, .77, .9), vHi);
+      gl_FragColor = vec4(c, vA);
+    }`,
+});
+const field = new THREE.Points(fieldGeo, fieldMat);
+world.add(field);
+
+/* the seal: one vermilion square, exactly a square, never rounded */
+const sealGroup = new THREE.Group(); world.add(sealGroup);
+const sealSize = .34;
+const seal = new THREE.Mesh(new THREE.PlaneGeometry(sealSize, sealSize), new THREE.MeshBasicMaterial({ color: 0xEA6100, transparent: true, opacity: 0 }));
+sealGroup.add(seal);
+const ringGeo = new THREE.EdgesGeometry(new THREE.PlaneGeometry(sealSize, sealSize));
+const rings = [0, 1, 2].map(() => {
+  const m = new THREE.LineSegments(ringGeo, new THREE.LineBasicMaterial({ color: 0xEA6100, transparent: true, opacity: 0 }));
+  sealGroup.add(m); return m;
+});
+
+/* risers: records that become a decision */
+const R = 90;
+const rStart = new Float32Array(R * 3), rPhase = new Float32Array(R), rSpeed = new Float32Array(R);
+const rPos = new Float32Array(R * 3);
+function pickStart(i) {
+  rStart[i * 3] = (Math.random() - .5) * 18 + 2;
+  rStart[i * 3 + 1] = 0;
+  rStart[i * 3 + 2] = (Math.random() - .5) * 10;
+}
+for (let i = 0; i < R; i++) { pickStart(i); rPhase[i] = Math.random(); rSpeed[i] = .05 + Math.random() * .06; }
+const rGeo = new THREE.BufferGeometry();
+rGeo.setAttribute('position', new THREE.BufferAttribute(rPos, 3));
+const rAlpha = new Float32Array(R), rMix = new Float32Array(R);
+rGeo.setAttribute('aAlpha', new THREE.BufferAttribute(rAlpha, 1));
+rGeo.setAttribute('aMix', new THREE.BufferAttribute(rMix, 1));
+const rMat = new THREE.ShaderMaterial({
+  uniforms: { uPx: uniforms.uPx }, transparent: true, depthWrite: false,
+  vertexShader: `uniform float uPx; attribute float aAlpha, aMix; varying float vA, vM;
+    void main(){ vec4 mv = modelViewMatrix * vec4(position,1.); gl_Position = projectionMatrix*mv;
+      gl_PointSize = mix(3.6, 5.5, aMix) * uPx * (13. / -mv.z); vA = aAlpha; vM = aMix; }`,
+  fragmentShader: `varying float vA, vM;
+    void main(){ vec3 c = mix(vec3(1.), vec3(.918,.38,0.), vM); gl_FragColor = vec4(c, vA); }`,
+});
+const risers = new THREE.Points(rGeo, rMat); world.add(risers);
+
+/* layout: field sits to the right on wide screens so the copy stays calm */
+const camTarget = new THREE.Vector3(), lookAt = new THREE.Vector3();
+let sealHome = new THREE.Vector3();
+let placed = false; // true once the opening has pinned the square to its own dot
+function layout() {
+  const w = hero.clientWidth, h = hero.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  const wide = w / h > 1.1;
+  world.position.set(wide ? 3.4 : 0.6, wide ? -0.6 : -1.6, 0);
+  if (!placed) sealHome.set(wide ? -0.5 : 0.55, wide ? 2.4 : 4.5, wide ? 1.6 : 0.4);
+  sealGroup.scale.setScalar(wide ? 1 : .75);
+  camTarget.set(0, 3.1, 8.6);
+  lookAt.set(wide ? 1.4 : 0.3, 0.9, 0);
+  uniforms.uPx.value = renderer.getPixelRatio() * Math.min(1.25, Math.max(.75, h / 820));
+}
+layout();
+addEventListener('resize', layout);
+
+/* pointer: soft parallax and ripple on the plane */
+const ndc = new THREE.Vector2(0, 0), ndcLerp = new THREE.Vector2();
+const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3();
+let pulseTarget = 0;
+hero.addEventListener('pointermove', (e) => {
+  const r = hero.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  pulseTarget = 1;
+});
+hero.addEventListener('pointerleave', () => { pulseTarget = 0; });
+
+/* scroll flattens the field */
+let flat = 0;
+addEventListener('scroll', () => { flat = Math.min(1, scrollY / (hero.offsetHeight * .8)); }, { passive: true });
+
+let visible = true, running = true;
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
+document.addEventListener('visibilitychange', () => { running = !document.hidden; });
+
+/* the cornerstone leaves the logo: the small dot of the i lifts off,
+   grows and settles into the field, where everything else builds on it */
+let sealVis = 0, flown = false, landT = -99;
+const logoImg = document.querySelector('.site .logo .lt');
+function dotRect() {
+  const r = logoImg.getBoundingClientRect(), k = r.width / 1134; // logo viewBox: -8 -8 1134 294, dot at 843,0 size 42
+  return { x: r.left + (843 + 8) * k, y: r.top + 8 * k, s: 42 * k };
+}
+function sealScreen() {
+  const p = sealGroup.getWorldPosition(new THREE.Vector3());
+  const dist = p.distanceTo(camera.position), v = p.clone().project(camera), hr = hero.getBoundingClientRect();
+  const s = sealSize * sealGroup.scale.x * hr.height / (2 * dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+  return { x: hr.left + (v.x + 1) / 2 * hr.width - s / 2, y: hr.top + (1 - v.y) / 2 * hr.height - s / 2, s };
+}
+function land() { window.__sealLanded = true; sealVis = 1; landT = t; uniforms.uPointer.value.set(sealHome.x, 0, sealHome.z); uniforms.uPulse.value = 1.4; }
+function fly(a, done) {
+  flown = true;
+  if (reduce || !a || !a.s || !document.body.animate) { land(); done && done(); return; }
+  const b = sealScreen();
+  const m = { x: a.x + (b.x - a.x) * .55, y: Math.min(a.y, b.y) - a.s * 1.2 };
+  const tf = (x, y, k) => `translate(${x}px, ${y}px) scale(${k})`;
+  const frames = [
+    { transform: tf(a.x, a.y, a.s), offset: 0 },
+    { transform: tf(m.x, m.y, (a.s + b.s) * .5), offset: .5 },
+    { transform: tf(b.x, b.y, b.s), offset: 1 },
+  ];
+  done && requestAnimationFrame(done);
+  const ghosts = [.32, .18, .09].map((o, i) => {
+    const d = document.createElement('div'); d.className = 'fly'; d.style.opacity = o; document.body.append(d);
+    d.animate(frames, { duration: 1700, delay: 70 * (i + 1), easing: 'cubic-bezier(.55,0,.2,1)', fill: 'both' }).finished.then(() => d.remove());
+    return d;
+  });
+  const lead = document.createElement('div'); lead.className = 'fly'; document.body.append(lead);
+  lead.animate(frames, { duration: 1700, easing: 'cubic-bezier(.55,0,.2,1)', fill: 'forwards' }).finished.then(() => {
+    land(); requestAnimationFrame(() => requestAnimationFrame(() => lead.remove()));
+  });
+}
+
+const clock = new THREE.Clock();
+let t = reduce ? 6 : 0;
+function frame() {
+  requestAnimationFrame(frame);
+  if (!visible || !running) { clock.getDelta(); return; }
+  const dt = Math.min(clock.getDelta(), .05);
+  if (!reduce) t += dt;
+  uniforms.uTime.value = t;
+  uniforms.uFlat.value += (flat - uniforms.uFlat.value) * .08;
+  const settling = t - landT < 1.6;
+  uniforms.uPulse.value += ((settling ? 0 : pulseTarget) - uniforms.uPulse.value) * (settling ? .025 : .04);
+
+  if (sealVis) ndcLerp.lerp(ndc, .04); // hold the camera still until the square has landed
+  camera.position.set(camTarget.x + ndcLerp.x * .9, camTarget.y + ndcLerp.y * .45, camTarget.z);
+  camera.lookAt(lookAt);
+
+  ray.setFromCamera(ndc, camera);
+  const localPlane = plane.clone(); localPlane.constant = -world.position.y;
+  if (!settling && ray.ray.intersectPlane(localPlane, hit)) {
+    const local = world.worldToLocal(hit.clone());
+    uniforms.uPointer.value.lerp(local, .12);
+  }
+
+  // seal: gentle float, faces the camera, stamp rings every few seconds
+  // the opening asks for the square to sit exactly where its dot is: keep the depth, move it under that point
+  if (window.__sealAt && !placed) {
+    placed = true;
+    camera.updateMatrixWorld(); world.updateMatrixWorld(true);
+    const at = window.__sealAt, hr = hero.getBoundingClientRect();
+    const cur = world.localToWorld(sealHome.clone());
+    const dist = cur.distanceTo(camera.position);
+    const dir = new THREE.Vector3((at.x - hr.left) / hr.width * 2 - 1, -((at.y - hr.top) / hr.height) * 2 + 1, .5).unproject(camera).sub(camera.position).normalize();
+    sealHome.copy(world.worldToLocal(camera.position.clone().add(dir.multiplyScalar(dist))));
+    sealGroup.position.copy(sealHome);
+    window.__sealSize = sealScreen().s;
+  }
+  sealGroup.position.set(sealHome.x, sealHome.y + (sealVis ? Math.sin((t - landT) * .8) * .08 : 0), sealHome.z);
+  sealGroup.quaternion.copy(camera.quaternion);
+  seal.material.opacity = sealVis;
+  rings.forEach((m, k) => {
+    let p = (t - landT) * .28 - k / 3;
+    if (p < 0 || !sealVis) { m.material.opacity = 0; return; }
+    p %= 1;
+    m.scale.setScalar(1 + p * 3.2);
+    m.material.opacity = (1 - p) * .55;
+  });
+
+  // risers travel from the field to the seal along a soft arc
+  for (let i = 0; i < R; i++) {
+    let ph = rPhase[i] + (reduce ? 0 : dt * rSpeed[i]);
+    if (ph > 1) { ph -= 1; pickStart(i); }
+    rPhase[i] = ph;
+    const sx = rStart[i * 3], sz = rStart[i * 3 + 2];
+    const e = ph * ph * (3 - 2 * ph);
+    const lift = Math.sin(ph * Math.PI) * 1.2;
+    rPos[i * 3] = sx + (sealHome.x - sx) * e;
+    rPos[i * 3 + 1] = (sealHome.y) * e + lift * (1 - e) + Math.sin(sx * .4 + t * .55) * .25 * (1 - e);
+    rPos[i * 3 + 2] = sz + (sealHome.z - sz) * e;
+    rAlpha[i] = Math.sin(ph * Math.PI) * .85 * (ph < .94 ? 1 : (1 - ph) / .06) * sealVis * Math.min(1, Math.max(0, (t - landT) / 2));
+    rMix[i] = Math.max(0, (ph - .55) / .45);
+  }
+  rGeo.attributes.position.needsUpdate = true;
+  rGeo.attributes.aAlpha.needsUpdate = true;
+  rGeo.attributes.aMix.needsUpdate = true;
+
+  // the intro hands over its dot: { fly: rect, done } or { land: true }
+  const cmd = window.__sealCmd;
+  if (cmd && !flown) { window.__sealCmd = null; if (cmd.fly) fly(cmd.fly, cmd.done); else { flown = true; land(); } }
+
+  renderer.render(scene, camera);
+}
+window.__sealReady = true;
+frame();
+</script>
+</body>
+</html>

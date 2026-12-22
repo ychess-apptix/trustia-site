@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1134" height="294" viewBox="-8 -8 1134 294" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Trustia</title>
+  <g fill="#213B70">
+    <path id="T" d="M0 0H198V40H120V274H78V40H0Z"/>
+    <path id="r" transform="translate(167 0)"
+      d="M0 76H41V102C55 83 78 74 105 74H114V115H103C64 115 42 136 42 176V274H0Z"/>
+    <path id="u" transform="translate(307 0)"
+      d="M0 76H42V190C42 220 59 238 87 238C115 238 135 217 135 187V76H177V274H136V253C123 269 102 278 78 278C30 278 0 246 0 194Z"/>
+    <path id="s" transform="translate(519 0)"
+      d="M0 242L33 218C44 233 60 241 81 241C103 241 115 233 115 220C115 206 101 201 69 192C34 182 6 170 6 133C6 96 36 73 79 73C111 73 137 85 153 107L121 131C110 117 96 110 78 110C59 110 47 118 47 130C47 143 62 148 91 156C126 166 156 178 156 217C156 255 126 278 80 278C44 278 16 265 0 242Z"/>
+    <path id="t" transform="translate(700 0)"
+      d="M32 0H74V76H113V114H74V208C74 230 83 237 103 237H114V274H96C55 274 32 254 32 212V114H0V76H32Z"/>
+    <g id="i" transform="translate(843 0)">
+      <path d="M0 76H42V274H0Z"/>
+      <path fill="#EA6100" d="M0 0H42V42H0Z"/>
+    </g>
+    <path id="a" transform="translate(921 0)" fill-rule="evenodd"
+      d="M93 73C119 73 141 83 156 100V76H197V274H156V251C141 268 119 278 93 278C41 278 0 234 0 175.5C0 117 41 73 93 73ZM99 113C66 113 42 139 42 175.5C42 212 66 238 99 238C132 238 156 212 156 175.5C156 139 132 113 99 113Z"/>
+  </g>
+</svg>

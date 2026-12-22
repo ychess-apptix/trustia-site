@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+Sitemap: https://ychess-apptix.github.io/trustia-site/sitemap.xml
