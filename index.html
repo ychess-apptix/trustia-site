@@ -22,7 +22,7 @@
    Navy leads, vermilion is the single spark (logo dot, main action). */
 :root {
   --navy: #213B70; --navy-deep: #14264B; --navy2: #2A4680; --line-d: #3F5688;
-  --shu: #EA6100; --shu-d: #B84A00; --ai: #165E83; --ai-l: #8CC4E6; --yama: #F8B500;
+  --shu: #EA6100; --shu-btn: #C24F00; --shu-d: #B84A00; --ai: #165E83; --ai-l: #8CC4E6; --yama: #F8B500;
   --sumi: #1B2430; --mute: #5A6470; --rule: #E2E0D6; --paper: #FBFAF5; --paper2: #F3F1E8;
   --sans: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
   --serif: "Noto Serif JP", "Hiragino Mincho ProN", serif;
@@ -58,8 +58,8 @@ h2 { font: 700 clamp(28px, 3.4vw, 38px)/1.25 var(--serif); color: var(--navy); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 8px; font: 700 18px/1 var(--sans); transition: background .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease), color .25s; white-space: nowrap; }
 .btn .ar { transition: transform .25s var(--ease); }
 .btn:hover .ar { transform: translateX(4px); }
-.btn-shu { background: var(--shu); color: #fff; box-shadow: 0 8px 24px -10px rgb(234 97 0 / .7); }
-.btn-shu:hover { background: #D85900; transform: translateY(-1px); }
+.btn-shu { background: var(--shu-btn); color: #fff; box-shadow: 0 8px 24px -10px rgb(194 79 0 / .7); }
+.btn-shu:hover { background: var(--shu-d); transform: translateY(-1px); }
 .btn-line { color: var(--navy); box-shadow: inset 0 0 0 1.5px var(--rule); font-size: 16px; background: #fff; }
 .btn-line:hover { box-shadow: inset 0 0 0 1.5px var(--navy); }
 .btn-ghost { color: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .38); font-size: 16px; }
@@ -194,7 +194,7 @@ h2 { font: 700 clamp(28px, 3.4vw, 38px)/1.25 var(--serif); color: var(--navy); }
 .steps::before { content: ""; position: absolute; top: 31px; left: 32px; right: 32px; height: 1px; background: repeating-linear-gradient(90deg, #B8BFCC 0 6px, transparent 6px 12px); }
 .step { position: relative; display: flex; flex-direction: column; gap: 10px; }
 .step .dot { width: 64px; height: 64px; display: grid; place-items: center; background: #fff; border: 1px solid var(--rule); border-radius: 14px; font: 600 20px var(--latin); color: var(--navy); }
-.step:first-child .dot { background: var(--shu); border-color: var(--shu); color: #fff; }
+.step:first-child .dot { background: var(--shu-btn); border-color: var(--shu-btn); color: #fff; }
 .step small { font: 600 12px var(--latin); letter-spacing: .14em; color: var(--ai); margin-top: 8px; }
 .step b { font-size: 18px; }
 .step p { font-size: 14px; color: var(--mute); line-height: 1.7; }
