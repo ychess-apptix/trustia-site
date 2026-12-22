@@ -105,8 +105,18 @@ NOTE = re.compile(r"\s*[(（]?※[^)）]*[)）]?")
 def fmt(t: str) -> str:
     """Escape, drop the drafting notes (※…ください) and highlight ●● placeholders."""
     t = NOTE.sub("", t).strip()
-    t = html.escape(t, quote=False)
+    t = jp_punct(html.escape(t, quote=False))
     return re.sub(r"(●+)", r'<span class="tbd">\1</span>', t)
+
+
+_JC = "\u3040-\u30ff\u3400-\u9fff"
+
+
+def jp_punct(t: str) -> str:
+    """Full-width brackets, ? and ! in Japanese text; English and times are left alone."""
+    t = re.sub(rf"\(([^()]*[{_JC}][^()]*)\)", r"（\1）", t)
+    t = re.sub(rf"(?<=[{_JC}）」])\?", "？", t)
+    return re.sub(rf"(?<=[{_JC}])!", "！", t)
 
 
 def plain(t: str) -> str:
@@ -309,7 +319,7 @@ def faq_ld(qas: list[tuple[str, str]]) -> str:
 def page(path: str, title: str, desc: str, body: str, crumbs, current: str = "", extra_ld: str = "") -> None:
     depth = path.count("/")
     rel = "../" * depth
-    out = head(title, desc, path, rel, breadcrumb_ld(crumbs) + extra_ld) + header(rel, current) + body + footer(rel)
+    out = head(title, desc, path, rel, breadcrumb_ld(crumbs) + extra_ld) + header(rel, current) + body + footer(rel, sticky=not path.startswith("contact/"))
     dest = ROOT / path / "index.html" if path else ROOT / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(i18n(out.replace("{rel}", rel)), "utf-8")
@@ -1047,7 +1057,8 @@ def top_page() -> None:
     css = (CONTENT / "pages.css").read_text("utf-8")
     menu_css = css[css.index("/* mobile menu (all pages) */"):css.index("/* subpage header band */")]
     tbd_css = ".tbd { background: #FFF1CC; color: #6B4A00; border-radius: 3px; padding: 0 .2em; }\n"
-    t = t.replace("</style>", menu_css + tbd_css + "</style>", 1)
+    fix_css = css[css.index("/* evaluation fixes"):]
+    t = t.replace("</style>", menu_css + tbd_css + fix_css + "</style>", 1)
     t = t.replace("<main>", drawer("").replace('href=""', 'href="./"') + "\n\n<main id=\"main\">", 1)
     t = t.replace("<header class=\"site\" id=\"top\">", "<a class=\"vh\" href=\"#main\">本文へ移動</a>\n<header class=\"site\" id=\"top\">", 1)
     menu_js = """

@@ -350,6 +350,13 @@ html.hold-page .needs-wrap .in { opacity: 0; translate: 0 48px; }
 }
 
 .tbd { background: #FFF1CC; color: #6B4A00; border-radius: 3px; padding: 0 .2em; }
+/* evaluation fixes: target sizes and minimum text size */
+.crumbs a { display: inline-flex; align-items: center; min-height: 24px; }
+.req, .opt { font-size: 12px; }
+@media (max-width: 40rem) {
+  .foot nav a { display: flex; align-items: center; min-height: 44px; }
+  .foot nav { gap: 0 24px; }
+}
 </style>
 <script>
 document.documentElement.classList.add('js');
