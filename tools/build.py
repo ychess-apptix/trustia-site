@@ -257,15 +257,52 @@ def grid_motif() -> str:
     return f'<div class="phero-grid" aria-hidden="true">{"".join(cells)}</div>'
 
 
-def phero(rel: str, crumbs: list[tuple[str, str]], eyebrow: str, title: str, sub: str = "", pair_text: str = "") -> str:
+PHOTO_ALT = {
+    "accounting": "領収書を仕分ける手元と、帳簿・電卓・ノートパソコンが並ぶ机",
+    "startup": "開業したばかりの明るい事務所で、窓際の机を整える人の後ろ姿",
+    "advisory": "グラフの資料を前に、ペンで指し示しながら打ち合わせをする手元",
+    "online": "自宅の机で、ノートパソコンのオンライン面談に参加する人の肩越しの様子",
+    "permits": "申請書類に印鑑を押す手元と、ファイル・朱肉・万年筆",
+    "office": "窓から街が見える、明るい木のテーブルの打ち合わせスペース",
+    "recruit": "明るい廊下を並んで歩く2人の社員の後ろ姿",
+}
+ILLUST_ALT = {
+    "accounting": "散らばった領収書が1冊の帳簿にまとまり、月次のレポートになる流れの図",
+    "startup": "机から新しいお店まで続く飛び石を、2人で並んで歩く図",
+    "advisory": "決算書のグラフが、上へ続く階段の設計図に変わる図",
+    "online": "ノートパソコンとスマートフォンが、点線で事務所とつながっている図",
+    "permits": "書類の束が3つのチェックを通って、許可証に届く図",
+}
+
+
+def img(rel: str, name: str, alt: str, sizes: str, lazy: bool = True) -> str:
+    """A responsive WebP image from assets/img (see tools/images.py)."""
+    w = (800, 1600) if name.startswith("p-") else (640, 1200)
+    h = round(w[0] * (9 / 16 if name.startswith("p-") else 3 / 4))
+    load = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
+    return (f'<img src="{rel}assets/img/{name}-{w[0]}.webp" srcset="{rel}assets/img/{name}-{w[0]}.webp {w[0]}w, '
+            f'{rel}assets/img/{name}-{w[1]}.webp {w[1]}w" sizes="{sizes}" width="{w[0]}" height="{h}" alt="{alt}"{load}>')
+
+
+def photo_strip(rel: str) -> str:
+    items = "".join(f'<li><a href="{rel}services/{s[0]}/">{img(rel, "p-" + s[0], PHOTO_ALT[s[0]], "(max-width: 48rem) 50vw, 20vw")}<span>{s[2]}</span></a></li>'
+                    for s in SERVICES)
+    return f'<div class="strip rv"><ul>{items}</ul><p class="imgnote">写真はイメージです</p></div>'
+
+
+def phero(rel: str, crumbs: list[tuple[str, str]], eyebrow: str, title: str, sub: str = "", pair_text: str = "",
+          photo: str = "") -> str:
     trail = [f'<a href="{rel or "./"}">トップ</a>']
     for label, href in crumbs[:-1]:
         trail.append(f'<span aria-hidden="true">/</span><a href="{rel}{href}">{label}</a>')
     trail.append(f'<span aria-hidden="true">/</span><span aria-current="page">{crumbs[-1][0]}</span>')
     p = f'<p class="pair">{pair(pair_text)}</p>' if pair_text else ""
     s = f'<p class="sub">{sub}</p>' if sub else ""
-    return f"""<section class="phero" aria-labelledby="page-title">
-  {grid_motif()}
+    fig = ""
+    if photo:
+        fig = f'<figure class="phero-photo">{img(rel, "p-" + photo, PHOTO_ALT[photo], "(max-width: 48rem) 100vw, 58vw", lazy=False)}<figcaption>写真はイメージ</figcaption></figure>'
+    return f"""<section class="phero{' has-photo' if photo else ''}" aria-labelledby="page-title">
+  {'' if photo else grid_motif()}
   <div class="in">
     <nav class="crumbs" aria-label="パンくずリスト">{''.join(trail)}</nav>
     <span class="eyebrow">{eyebrow}</span>
@@ -273,6 +310,7 @@ def phero(rel: str, crumbs: list[tuple[str, str]], eyebrow: str, title: str, sub
     <h1 id="page-title">{title}<span class="sq" aria-hidden="true"></span></h1>
     {s}
   </div>
+  {fig}
 </section>
 """
 
@@ -532,7 +570,7 @@ def service_page(slug, key, short, en, pair_text, subline) -> None:
     pnav_html = "".join(f'<a href="#{i}">{l}</a>' for i, l in pnav)
 
     body_html = f"""<main id="main">
-{phero(rel, [("サービス", "services/"), (short, f"services/{slug}/")], en, html.escape(key), fmt(tagline), pair_text)}
+{phero(rel, [("サービス", "services/"), (short, f"services/{slug}/")], en, html.escape(key), fmt(tagline), pair_text, photo=slug)}
 <nav class="pnav" aria-label="ページ内"><div class="in">{pnav_html}</div></nav>
 
 <section class="in pad" id="policy" aria-labelledby="policy-title">
@@ -554,7 +592,7 @@ def service_page(slug, key, short, en, pair_text, subline) -> None:
   <div class="in pad">
     <div class="split">
       <div class="head rv"><span class="eyebrow">Service Concept</span><h2 id="concept-title">{fmt(con_title)}</h2></div>
-      <div class="prose rv" style="--d:1"><p>{fmt(con_body)}</p></div>
+      <div class="prose rv" style="--d:1"><p>{fmt(con_body)}</p><figure class="concept-fig">{img(rel, "i-" + slug, ILLUST_ALT[slug], "(max-width: 48rem) 100vw, 640px")}</figure></div>
     </div>
   </div>
 </section>
@@ -644,6 +682,7 @@ def services_index() -> None:
       <h2 id="svc-title">サービス一覧</h2>
       <p class="lead">それぞれ独立した専門性を持つ5つの事業部が、お客様一社一社に One Team で対応します。</p>
     </div>
+    {photo_strip("{rel}")}
     <div class="svc">{''.join(rows)}</div>
     <p class="svc-note">料金は月額制・定額制。ご契約前に、内容と金額を書面でご提示します。税務申告・登記・許認可申請などの独占業務は、提携する税理士・司法書士・行政書士が担当します。</p>
   </div>
@@ -686,13 +725,14 @@ def divisions() -> None:
         s = next(x for x in SERVICES if x[0] == slug)
         rows.append(f'<a class="div-row rv" href="{{rel}}services/{slug}/"><span class="no">0{i}</span><h3>{name}<small>{s[4].replace("<", "&lt;")}</small></h3><p>{fmt(txt)}</p><span class="go"><span>{s[2]}</span>{ARROW}</span></a>')
     body = f"""<main id="main">
-{phero("{rel}", [("企業情報", "company/")], "Business Division", "5つの事業部が、One Teamで", fmt(top[0]))}
+{phero("{rel}", [("企業情報", "company/")], "Business Division", "5つの事業部が、One Teamで", fmt(top[0]), photo="office")}
 {tabs("company/")}
 <section class="in pad" aria-labelledby="div-title">
   <div class="split" style="margin-bottom:clamp(48px,6vw,72px)">
     <div class="head rv"><span class="eyebrow">One Team</span><h2 id="div-title" class="h2s">経営のバックオフィスを、ワンストップで。</h2></div>
     <div class="prose rv" style="--d:1"><p>{fmt(top[1])}</p></div>
   </div>
+  {photo_strip("{rel}")}
   <div class="divs">{''.join(rows)}</div>
 </section>
 {contact_band("{rel}")}
@@ -709,7 +749,7 @@ def message() -> None:
     vals = "".join(f'<div class="rv" style="--d:{i % 2}"><span class="k">{keys[i]}</span><b>{fmt(a)}</b><span>{fmt(b)}</span></div>' for i, (a, b) in enumerate(values))
     paras = "".join(f'<p class="{"first" if i == 0 else ""}">{fmt(t)}</p>' for i, t in enumerate(greet))
     body = f"""<main id="main">
-{phero("{rel}", [("企業情報", "company/"), ("トップメッセージ", "company/message/")], "Top Message", "信頼を礎に、経営のいちばん近くへ", "代表取締役からのご挨拶と、私たちの4つの理念。", "Trust × Partnership")}
+{phero("{rel}", [("企業情報", "company/"), ("トップメッセージ", "company/message/")], "Top Message", "信頼を礎に、経営のいちばん近くへ", "代表取締役からのご挨拶と、私たちの4つの理念。", "Trust × Partnership", photo="office")}
 {tabs("company/message/")}
 <section class="in pad" aria-label="ご挨拶">
   <div class="letter rv">
@@ -747,7 +787,7 @@ def overview() -> None:
     org = ld({"@context": "https://schema.org", "@type": "Organization", "name": COMPANY, "alternateName": "Trustia Partners Co., Ltd.",
               "url": BASE_URL, "logo": BASE_URL + "logo/trustia.svg"})
     body = f"""<main id="main">
-{phero("{rel}", [("企業情報", "company/"), ("会社概要", "company/overview/")], "Company Overview", "会社概要", "トラスティアパートナーズ株式会社（Trustia Partners Co., Ltd.）の会社情報です。")}
+{phero("{rel}", [("企業情報", "company/"), ("会社概要", "company/overview/")], "Company Overview", "会社概要", "トラスティアパートナーズ株式会社（Trustia Partners Co., Ltd.）の会社情報です。", photo="office")}
 {tabs("company/overview/")}
 <section class="in pad" aria-label="会社概要">
   <dl class="dtable rv">{''.join(rows)}</dl>
@@ -799,7 +839,7 @@ def recruit() -> None:
         prog_html.append(f'<div class="program rv" style="--d:{i}"><span class="k">{html.escape(en)}</span><b>{fmt(ja)}</b><p>{fmt(p["body"])}</p><ul>{lis}</ul></div>')
     entry = texts(find(g, "Entry"))[0]
     body = f"""<main id="main">
-{phero("{rel}", [("採用情報", "recruit/")], "Recruit", "信頼される専門家へ", fmt(msg[0]))}
+{phero("{rel}", [("採用情報", "recruit/")], "Recruit", "信頼される専門家へ", fmt(msg[0]), photo="recruit")}
 <section class="in pad" aria-labelledby="msg-title">
   <div class="split">
     <div class="head rv"><span class="eyebrow">Message</span><h2 id="msg-title" class="h2s">{fmt(msg[0])}</h2></div>

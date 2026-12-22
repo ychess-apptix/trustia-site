@@ -43,3 +43,12 @@ Commit the generated files too: GitHub Pages serves the repository root as is.
 - Set `NOINDEX = False` and `BASE_URL` to the real domain, then rebuild. Until then every page carries `noindex` and `robots.txt` blocks crawlers.
 - Photos marked 【写真・イメージ画像挿入】 in the draft are not placed yet.
 - English pages share the Japanese URLs (switch in the header), so search engines index the Japanese only. Separate `/en/` URLs would be needed for English search results.
+
+## Images
+
+Seven stand-in photos and five illustrations were made in ChatGPT (December 2026). The prompts and rules are in [content/images.md](content/images.md).
+Every photo on the site is labelled 写真はイメージ. Swap in the client's real photos before launch.
+
+- Originals (PNG) go in `content/images/raw/` as `trustia-p-<name>.png` (photo) or `trustia-i-<name>.png` (illustration). This folder is not committed.
+- `python tools/images.py` writes the WebP files to `assets/img/` (needs Pillow). Then run `python tools/build.py`.
+- The representative's portrait, team members and Expert Voice people are never generated. They keep their initials until real photos arrive.
